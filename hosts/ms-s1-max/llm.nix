@@ -83,6 +83,21 @@
         hf-file = "Huihui-Qwen3.6-35B-A3B-abliterated-ggml-model-Q6_K.gguf";
         ctx-size = "131072";
       };
+      "qwen3.6-35b-a3b-heretic" = {
+        hf-repo = "llmfan46/Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-GGUF";
+        hf-file = "Qwen3.6-35B-A3B-uncensored-heretic-Native-MTP-Preserved-Q6_K.gguf";
+        ctx-size = "131072";
+      };
+      "gemma-4-26b-a4b-heretic" = {
+        hf-repo = "llmfan46/gemma-4-26B-A4B-it-ultra-uncensored-heretic-GGUF";
+        hf-file = "gemma-4-26B-A4B-it-ultra-uncensored-heretic-Q6_K.gguf";
+        ctx-size = "131072";
+      };
+      "dolphin-mistral-24b-venice" = {
+        hf-repo = "bartowski/cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-GGUF";
+        hf-file = "cognitivecomputations_Dolphin-Mistral-24B-Venice-Edition-Q6_K_L.gguf";
+        ctx-size = "32768";
+      };
     };
   };
 
