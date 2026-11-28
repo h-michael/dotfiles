@@ -8,6 +8,8 @@
   imports = [
     # Paseo daemon for all Linux hosts (coding-agent orchestration)
     ./paseo.nix
+    # Proton VPN desktop app
+    ./proton-vpn-app.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
