@@ -1,8 +1,9 @@
-{ username, ... }:
+{ inputs, username, ... }:
 
 {
   imports = [
     ../linux/common.nix
+    inputs.dotfiles-private.nixosModules."t495s"
     ./hardware-configuration.nix
   ];
 

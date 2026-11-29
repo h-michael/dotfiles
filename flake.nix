@@ -38,6 +38,9 @@
       url = "github:getpaseo/paseo";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+
+    # Private companion config: modules that are not published.
+    dotfiles-private.url = "git+https://github.com/h-michael/dotfiles-private.git";
   };
 
   outputs =
@@ -79,7 +82,7 @@
         self.overlays.neovim-unstable
       ];
 
-      # Unstable packages for NixOS services (Ollama, Open WebUI, Navidrome)
+      # Unstable packages for NixOS services
       nixosUnstablePkgs = import nixpkgs-unstable {
         system = "x86_64-linux";
         config = {

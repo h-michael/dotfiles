@@ -2,6 +2,7 @@
   config,
   pkgs,
   username,
+  inputs,
   ...
 }:
 
@@ -9,8 +10,7 @@
   imports = [
     ../linux/common.nix
     ./hardware-configuration.nix
-    ./monitoring.nix
-    ./llm.nix
+    inputs.dotfiles-private.nixosModules."ms-s1-max"
   ];
 
   # Use latest kernel for Strix Halo (gfx1151) VRAM fix

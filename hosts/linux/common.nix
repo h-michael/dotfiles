@@ -5,13 +5,6 @@
 }:
 
 {
-  imports = [
-    # Paseo daemon for all Linux hosts (coding-agent orchestration)
-    ./paseo.nix
-    # Proton VPN desktop app
-    ./proton-vpn-app.nix
-  ];
-
   nixpkgs.config.allowUnfree = true;
 
   nix.settings.experimental-features = [
@@ -83,18 +76,6 @@
     alsa.enable = true;
   };
 
-  services.tailscale = {
-    enable = true;
-    extraUpFlags = [ "--ssh" ];
-    extraSetFlags = [ "--ssh" ];
-  };
-
-  # Do not restart tailscaled during nixos-rebuild switch: this host is
-  # managed over Tailscale SSH, so restarting it would cut the session
-  # performing the switch. Tailscale updates apply on reboot or on a
-  # manual restart.
-  systemd.services.tailscaled.restartIfChanged = false;
-
   virtualisation.docker = {
     enable = true;
     rootless = {
@@ -116,8 +97,6 @@
 
   services.openssh = {
     enable = true;
-    # Remote access goes through Tailscale (Tailscale SSH); keep sshd off
-    # every other interface.
     openFirewall = false;
     settings = {
       PasswordAuthentication = false;
