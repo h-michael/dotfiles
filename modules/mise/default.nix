@@ -28,6 +28,7 @@
         # mise's npm backend can't install it, see comment there.
         "npm:@zed-industries/claude-code-acp" = "latest";
         "npm:@openai/codex" = "latest";
+        "npm:@earendil-works/pi-coding-agent" = "latest";
         "npm:@github/copilot" = "latest";
 
         # Language Servers not in nixpkgs or need special handling
