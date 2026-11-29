@@ -21,7 +21,14 @@
     enable = true;
     # The pinned nixpkgs (nixos-26.05) has no paseo package yet; use the
     # upstream flake's own build.
-    package = inputs.paseo.packages.${pkgs.stdenv.hostPlatform.system}.paseo;
+    package = inputs.paseo.packages.${pkgs.stdenv.hostPlatform.system}.paseo.overrideAttrs (old: {
+      # The upstream Nix build skips install scripts, so the
+      # postinstall dependency patches never apply and the web UI
+      # crashes with React error #130 (getpaseo/paseo#7673).
+      preBuild = (old.preBuild or "") + ''
+        npm run postinstall
+      '';
+    });
     # Run as the real user so agents inherit his environment and agy can
     # reach his KWallet credentials. dataDir then defaults to ~/.paseo,
     # keeping the existing daemon identity (keypair, serverId, pairing).
