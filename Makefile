@@ -46,9 +46,9 @@ ifeq ($(HOST),darwin)
 
 switch:
 	@if command -v darwin-rebuild >/dev/null 2>&1; then \
-		sudo DARWIN_USERNAME="$$DARWIN_USERNAME" darwin-rebuild switch --flake .#darwin --impure ; \
+		DARWIN_USERNAME="$$DARWIN_USERNAME" darwin-rebuild switch --flake .#darwin --impure ; \
 	else \
-		sudo DARWIN_USERNAME="$$DARWIN_USERNAME" nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#darwin --impure ; \
+		DARWIN_USERNAME="$$DARWIN_USERNAME" nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#darwin --impure ; \
 	fi
 	@if command -v home-manager >/dev/null 2>&1; then \
 		home-manager switch --flake .#darwin --impure ; \
@@ -91,7 +91,7 @@ brew-upgrade:
 else ifeq ($(HOST),nix)
 
 switch:
-	sudo nixos-rebuild switch --flake .#$(NIXOS_HOST)
+	nixos-rebuild switch --sudo --flake .#$(NIXOS_HOST)
 
 build:
 	nixos-rebuild build --flake .#$(NIXOS_HOST)
