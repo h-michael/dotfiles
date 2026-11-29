@@ -36,6 +36,21 @@
         "type": "github"
       }
     },
+    "dotfiles-private": {
+      "locked": {
+        "lastModified": 1795959717,
+        "narHash": "sha256-dIR3UoAZnr0SqQr+VCbF7jVrq1n4Qlet40/Tsr4OejM=",
+        "ref": "refs/heads/main",
+        "rev": "29ea4d3755f6a12b154767509c682c093eb7688b",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://github.com/h-michael/dotfiles-private.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/h-michael/dotfiles-private.git"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib"
@@ -169,6 +184,7 @@
     "root": {
       "inputs": {
         "darwin": "darwin",
+        "dotfiles-private": "dotfiles-private",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
