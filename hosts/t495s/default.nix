@@ -29,8 +29,8 @@
 
   networking.hostName = "t495s";
 
-  home-manager.users.${username}.xdg.configFile."hypr/hyprland.local.conf".source =
-    ./hyprland.local.conf;
+  home-manager.users.${username}.xdg.configFile."hypr/hyprland.local.lua".source =
+    ./hyprland.local.lua;
 
   programs.nix-ld.enable = true;
 }
