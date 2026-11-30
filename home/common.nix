@@ -45,6 +45,7 @@
     yq
     xz
     p7zip
+    age # File encryption
     ghq
     tree-sitter
     pstree
