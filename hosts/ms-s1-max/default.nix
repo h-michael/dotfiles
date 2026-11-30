@@ -19,6 +19,11 @@
 
   boot.loader.timeout = null;
 
+  # zram: ~8 GiB of in-RAM swap. vm.swappiness is deliberately left at the
+  # default here: the page cache holds the local LLM model files, so the
+  # reclaim balance must not shift against it.
+  zramSwap.memoryPercent = 25;
+
   # Keep Plasma's lock and display-off timers aligned with the Wayland sessions.
   # This desktop must not auto-suspend while connected to AC power.
   home-manager.users.${username}.programs.plasma = {

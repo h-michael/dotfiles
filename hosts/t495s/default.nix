@@ -8,6 +8,11 @@
   ];
 
   boot.loader.timeout = 3;
+
+  # zram: half of RAM as in-RAM swap, and
+  # only swap under real pressure; the page cache is reclaimed first.
+  zramSwap.memoryPercent = 50;
+  boot.kernel.sysctl."vm.swappiness" = 1;
   boot.loader.systemd-boot = {
     enable = true;
     configurationLimit = 10;

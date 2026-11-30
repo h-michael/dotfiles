@@ -107,6 +107,16 @@
 
   boot.tmp.cleanOnBoot = true;
 
+  # zram swap: compressed in-RAM swap, preferred
+  # over disk swap. Size and swappiness are set per host.
+  zramSwap = {
+    enable = true;
+    algorithm = "lzo-rle";
+    priority = 100;
+  };
+
+  boot.kernel.sysctl."vm.page-cluster" = 0;
+
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
