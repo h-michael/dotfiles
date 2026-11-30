@@ -28,6 +28,7 @@
     HandleLidSwitchExternalPower = "suspend-then-hibernate";
     HandleLidSwitchDocked = "ignore";
     PowerKeyLongPress = "poweroff";
+    InhibitDelayMaxSec = 15;
   };
 
   systemd.sleep.settings.Sleep.HibernateDelaySec = "30min";
@@ -84,6 +85,11 @@
       daemon.settings = {
         experimental = true;
         features.buildkit = true;
+        log-driver = "json-file";
+        log-opts = {
+          max-size = "10m";
+          max-file = "5";
+        };
       };
     };
   };
@@ -115,12 +121,32 @@
     priority = 100;
   };
 
-  boot.kernel.sysctl."vm.page-cluster" = 0;
+  boot.kernelModules = [ "tcp_bbr" ];
+
+  boot.kernel.sysctl = {
+    "vm.page-cluster" = 0;
+    # fq + BBR with larger socket buffers; benefits Tailscale/WireGuard
+    # and QUIC traffic.
+    "net.core.default_qdisc" = "fq";
+    "net.ipv4.tcp_congestion_control" = "bbr";
+    "net.ipv4.tcp_slow_start_after_idle" = 0;
+    "net.ipv4.tcp_notsent_lowat" = 131072;
+    "net.ipv4.tcp_mtu_probing" = 1;
+    "net.core.rmem_max" = 16777216;
+    "net.core.wmem_max" = 16777216;
+    "net.ipv4.tcp_wmem" = "4096 16384 16777216";
+  };
 
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
   };
+
+  programs.ssh.extraConfig = ''
+    ServerAliveInterval 15
+    ServerAliveCountMax 3
+    ConnectTimeout 10
+  '';
 
   programs.fish.enable = true;
   documentation.man.cache.enable = false;
