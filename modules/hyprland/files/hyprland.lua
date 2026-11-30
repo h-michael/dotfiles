@@ -365,6 +365,56 @@ for _, rule in ipairs(float_rules) do
 	})
 end
 
+-- Dialog windows get one shared float treatment (centered, standard size),
+-- assigned via a tag. Portal windows are always dialogs (file pickers,
+-- screen-share and permission prompts), whatever title the requesting app
+-- gave them.
+local dialog_classes = {
+	"xdg-desktop-portal-gtk",
+	"xdg-desktop-portal-kde",
+}
+
+for _, class in ipairs(dialog_classes) do
+	hl.window_rule({
+		name = rule_name("tag-dialog", "class", class),
+		match = { class = "^(" .. class .. ")$" },
+		tag = "+dialog",
+	})
+end
+
+hl.window_rule({
+	name = "dialog-float",
+	match = { tag = "dialog" },
+	float = true,
+	center = true,
+	size = { 875, 600 },
+})
+
+-- Picture-in-picture overlays: small, borderless, pinned at the top-right.
+-- The move expression inlines the width instead of using window_w: in
+-- 0.55.4 the position expression is evaluated against the window's
+-- pre-rule size, so window_w would not be the ruled 600 and the overlay
+-- could hang off the right edge of the monitor.
+local pip_size = { 600, 338 }
+
+hl.window_rule({
+	name = "pip-overlay",
+	match = { title = "^(Picture.?in.?[Pp]icture)$" },
+	float = true,
+	pin = true,
+	size = pip_size,
+	keep_aspect_ratio = true,
+	border_size = 0,
+	move = { "(monitor_w-" .. pip_size[1] .. "-40)", "(monitor_h*0.04)" },
+})
+
+-- Password manager windows must never appear in screen shares.
+hl.window_rule({
+	name = "enpass-no-screen-share",
+	match = { class = "^([Ee]npass)$" },
+	no_screen_share = true,
+})
+
 -- Note: To prevent audio stuttering in Steam games when switching to background
 -- workspaces, add rules like the following to ~/.config/hypr/hyprland.local.lua:
 --   hl.window_rule({ name = "steam-game-render-unfocused", match = { class = "^(steam_app_APPID)$" }, render_unfocused = true })
