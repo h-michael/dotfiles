@@ -78,7 +78,9 @@
   };
 
   virtualisation.docker = {
-    enable = true;
+    # Rootless only: the rootful daemon is unused (the shell points
+    # DOCKER_HOST at the rootless socket), so it is not run at all.
+    enable = false;
     rootless = {
       enable = true;
       setSocketVariable = true;
