@@ -303,6 +303,16 @@ local screenshot_region_save =
 hl.bind(mod .. " + CTRL + 3", hl.dsp.exec_cmd(screenshot_full), { description = "Screenshot (full screen)" })
 hl.bind(mod .. " + CTRL + 4", hl.dsp.exec_cmd(screenshot_region_edit), { description = "Screenshot (region)" })
 hl.bind(mod .. " + CTRL + 5", hl.dsp.exec_cmd(screenshot_window_edit), { description = "Screenshot (window)" })
+hl.bind(
+	mod .. " + CTRL + 6",
+	hl.dsp.exec_cmd("~/.config/hypr/script/capture-text.sh"),
+	{ description = "Capture text (OCR)" }
+)
+hl.bind(
+	mod .. " + CTRL + 7",
+	hl.dsp.exec_cmd("~/.config/hypr/script/capture-qr.sh"),
+	{ description = "Capture QR code" }
+)
 hl.bind("Print", hl.dsp.exec_cmd(screenshot_full), { description = "Screenshot (full screen)" })
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd(screenshot_region_edit), { description = "Screenshot (region → edit)" })
 hl.bind(mod .. " + Print", hl.dsp.exec_cmd(screenshot_window_edit), { description = "Screenshot (window → edit)" })

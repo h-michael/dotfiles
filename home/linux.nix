@@ -126,6 +126,14 @@
     grim # Screenshot
     slurp # Region selection for screenshots
     satty # Screenshot annotation/editor
+    hyprpicker # Freeze screen during region captures
+    (tesseract5.override {
+      enableLanguages = [
+        "eng"
+        "jpn"
+      ];
+    }) # OCR for text capture
+    zbar # QR code decoding (zbarimg)
     wf-recorder # Screen recording
     cliphist # Clipboard history manager
     wev # Event viewer (debug)
