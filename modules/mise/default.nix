@@ -10,29 +10,26 @@
     enableFishIntegration = false;
 
     globalConfig = {
+      # Tools shared by every host. Platform-specific tools are added in
+      # home/darwin.nix and home/linux.nix; globalConfig merges them in.
       tools = {
         # Runtime versions (keep for project-specific version management)
         node = "26.13.1";
         zig = "latest";
 
         # Tools not yet in Nix or need mise management
-        "aqua:argoproj/argo-rollouts" = "latest";
         # Prebuilt binary; cargo:cargo-nextest would compile from source
         "aqua:nextest-rs/nextest/cargo-nextest" = "latest";
-        "npm:js-beautify" = "latest";
 
         # LLM Tools (npm packages, keep in mise)
-        "npm:@google/gemini-cli" = "latest";
         # copilot-language-server moved to nixpkgs (see home/common.nix) —
         # mise's npm backend can't install it, see comment there.
         "npm:@zed-industries/claude-code-acp" = "latest";
         "npm:@openai/codex" = "latest";
-        "npm:@earendil-works/pi-coding-agent" = "latest";
         "npm:@github/copilot" = "latest";
 
         # Language Servers not in nixpkgs or need special handling
         "npm:tombi" = "latest";
-        "aqua:arduino/arduino-language-server" = "latest";
       };
 
       settings = {

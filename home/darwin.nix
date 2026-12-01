@@ -15,6 +15,11 @@
     ../modules/scripts-darwin
   ];
 
+  programs.mise.globalConfig.tools = {
+    "aqua:argoproj/argo-rollouts" = "latest";
+    "npm:@google/gemini-cli" = "latest";
+  };
+
   # Homebrew supply-chain hardening. Attestation verification needs the `gh`
   # CLI (already in home/common.nix).
   home.sessionVariables = {

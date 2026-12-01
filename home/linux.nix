@@ -28,6 +28,11 @@
     ../modules/satty
   ];
 
+  programs.mise.globalConfig.tools = {
+    "npm:@earendil-works/pi-coding-agent" = "latest";
+    "aqua:arduino/arduino-language-server" = "latest";
+  };
+
   # Linux-specific packages
   home.packages = with pkgs; [
     dash
