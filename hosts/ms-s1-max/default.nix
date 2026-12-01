@@ -63,12 +63,9 @@
   boot.initrd = {
     kernelModules = [ "amdgpu" ];
     services.lvm.enable = true;
-    # Enable systemd in initrd for TPM2 LUKS unlock
-    systemd.enable = true;
-    # LUKS encryption with TPM2 auto-unlock
+    # LUKS encryption with TPM2 auto-unlock (systemd initrd)
     luks.devices.cryptlvm = {
       device = "/dev/disk/by-uuid/47d5b5a8-226d-4574-bcda-0fc32efbdf59";
-      preLVM = true;
       crypttabExtraOpts = [ "tpm2-device=auto" ];
     };
   };

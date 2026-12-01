@@ -53,7 +53,6 @@ in
 
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-uuid/18cdeee4-a471-43f1-82a8-b753a2ab8fd6";
-    preLVM = true;
   };
 
   boot.initrd.services.lvm.enable = true;
