@@ -1,4 +1,34 @@
-{ inputs, username, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  username,
+  ...
+}:
+
+let
+  # Applies the power settings for one power source. "auto" picks the
+  # source from the AC adapter's current online state.
+  powerProfileApply = pkgs.writeShellScript "power-profile-apply" ''
+    mode="$1"
+    if [ "$mode" = auto ]; then
+      if [ "$(cat /sys/class/power_supply/AC/online)" = 1 ]; then
+        mode=ac
+      else
+        mode=bat
+      fi
+    fi
+    # Only the profile switch lives here: PCIe ASPM is disabled by
+    # this machine's BIOS (the kernel has no ASPM control), and the
+    # amdgpu power_dpm_state knob has no effect in its auto mode;
+    # both were tried and verified ineffective on 2026-12-01.
+    if [ "$mode" = bat ]; then
+      ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set power-saver || true
+    else
+      ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced || true
+    fi
+  '';
+in
 
 {
   imports = [
@@ -34,8 +64,69 @@
 
   networking.hostName = "t495s";
 
-  home-manager.users.${username}.xdg.configFile."hypr/hyprland.local.lua".source =
-    ./hyprland.local.lua;
+  # This laptop suspends after 1h idle; the desktop hosts must not
+  # auto-suspend, so none of this goes into the shared modules.
+  # logind covers sessions that report an idle hint; the idle daemons
+  # below cover Hyprland and niri, which track idle themselves.
+  services.logind.settings.Login = {
+    IdleAction = "suspend-then-hibernate";
+    IdleActionSec = "1h";
+  };
+
+  # Wi-Fi power saving on this laptop (NetworkManager default is off
+  # unless a connection overrides it).
+  networking.networkmanager.wifi.powersave = true;
+
+  # Switch the power settings when the AC adapter (un)plugs, and once
+  # at boot for the source that is already connected.
+  systemd.services.power-profile-battery = {
+    description = "Power settings for battery use";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${powerProfileApply} bat";
+    };
+  };
+  systemd.services.power-profile-ac = {
+    description = "Power settings for AC use";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${powerProfileApply} ac";
+    };
+  };
+  systemd.services.power-profile-init = {
+    description = "Apply power settings for the current power source";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${powerProfileApply} auto";
+    };
+  };
+  services.udev.extraRules = ''
+    ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", TAG+="systemd", ENV{SYSTEMD_WANTS}="power-profile-ac.service"
+    ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", TAG+="systemd", ENV{SYSTEMD_WANTS}="power-profile-battery.service"
+  '';
+
+  home-manager.users.${username} = {
+    xdg.configFile."hypr/hyprland.local.lua".source = ./hyprland.local.lua;
+
+    # Hyprland: the t495s variant of the shared hypridle.conf, with an
+    # added 1h suspend listener (see hosts/t495s/hypridle.conf).
+    xdg.configFile."hypr/hypridle-t495s.conf".source = ./hypridle.conf;
+    systemd.user.services.hypridle.Service.ExecStart =
+      lib.mkForce "${pkgs.hypridle}/bin/hypridle -c %h/.config/hypr/hypridle-t495s.conf";
+
+    # niri: the shared swayidle timeouts plus a 1h suspend timeout.
+    systemd.user.services.swayidle.Service.ExecStart = lib.mkForce (
+      builtins.concatStringsSep " " [
+        "${pkgs.swayidle}/bin/swayidle -w"
+        "timeout 600 '${pkgs.swaylock}/bin/swaylock -f'"
+        "timeout 600 'niri msg action power-off-monitors'"
+        "resume 'niri msg action power-on-monitors'"
+        "timeout 3600 '${pkgs.systemd}/bin/systemctl suspend-then-hibernate'"
+        "before-sleep '${pkgs.swaylock}/bin/swaylock -f'"
+      ]
+    );
+  };
 
   programs.nix-ld.enable = true;
 }
