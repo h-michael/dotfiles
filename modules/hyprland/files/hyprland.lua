@@ -112,6 +112,11 @@ hl.config({
 	misc = {
 		force_default_wallpaper = -1, -- Set to 0 or 1 to disable the anime mascot wallpapers
 		disable_hyprland_logo = false, -- If true disables the random hyprland logo / anime girl background. :(
+		allow_session_lock_restore = true, -- Allow restarting the lockscreen app if it crashes
+	},
+
+	render = {
+		cm_auto_hdr = 0, -- Never auto-switch outputs to HDR; SDR content washes out in HDR mode
 	},
 
 	input = {

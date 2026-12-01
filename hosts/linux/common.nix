@@ -70,6 +70,13 @@
   };
   services.displayManager.defaultSession = "hyprland";
 
+  # Hyprland reads this at process start, before its config file is
+  # loaded, so it has to arrive through the session environment.
+  # Disables the real-time scheduling priority request, whose watchdog
+  # interaction can get the compositor killed during monitor probing
+  # or DPMS wake.
+  environment.sessionVariables.HYPRLAND_NO_RT = "1";
+
   services.pipewire = {
     enable = true;
     pulse.enable = true;
