@@ -35,3 +35,11 @@ keybind = super+shift+0=reset_font_size
 keybind = super+up=jump_to_prompt:-1
 keybind = super+down=jump_to_prompt:1
 keybind = ctrl+enter=unbind
+
+# CSI-u extended keys (Shift+Enter, Alt+Shift+Enter)
+keybind = shift+enter=csi:13;2u
+keybind = alt+shift+enter=csi:13;4u
+
+# Insert keys use the clipboard, not the primary selection
+keybind = control+insert=copy_to_clipboard
+keybind = shift+insert=paste_from_clipboard
