@@ -101,6 +101,22 @@ in
       ExecStart = "${powerProfileApply} auto";
     };
   };
+  # Charge thresholds live in the EC; re-apply them at boot so the
+  # setting survives an EC reset. End goes first: a start value that
+  # is not below the current end threshold is rejected.
+  systemd.services.battery-charge-threshold = {
+    description = "Set battery charge thresholds (start 85, stop 90)";
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = pkgs.writeShellScript "battery-charge-threshold" ''
+        B=/sys/class/power_supply/BAT0
+        echo 90 > $B/charge_control_end_threshold
+        echo 85 > $B/charge_control_start_threshold
+      '';
+    };
+  };
   services.udev.extraRules = ''
     ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", TAG+="systemd", ENV{SYSTEMD_WANTS}="power-profile-ac.service"
     ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", TAG+="systemd", ENV{SYSTEMD_WANTS}="power-profile-battery.service"
