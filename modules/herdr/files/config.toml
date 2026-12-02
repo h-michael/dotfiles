@@ -14,6 +14,13 @@ sidebar_collapsed_mode = "hidden"
 # nixpkgs herdr reports it as an unknown key and ignores it.
 copy_on_select = false
 mouse_selection_copy_mode = true
+# Right edge of the tab bar, in the order of the tmux status-right.
+# herdr-battery comes from modules/herdr/default.nix.
+tab_bar_right = [
+  { type = "command", command = "herdr-battery", interval_seconds = 60, timeout_seconds = 2 },
+  { type = "datetime", format = "%b/%d %H:%M" },
+]
+tab_bar_right_separator = "  "
 
 # Every agent here is Claude Code, so the default second row ("agent")
 # repeats "claude"; the terminal title carries its task summary instead.
