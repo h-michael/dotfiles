@@ -22,11 +22,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796092271,
-        "narHash": "sha256-rL+LM0aPvpwlayCez0zAubzyTWYMXF7yGZdAS7H6qOk=",
+        "lastModified": 1796430948,
+        "narHash": "sha256-7LKTw3FoYA0U14TjZlLuYJ7/5+LLnn7IhmuuG05yooY=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "79e0e2699ae38a02a723a8e845582281af79ba36",
+        "rev": "3e25052b70811deed83a9ac706827c04d653c9d0",
         "type": "github"
       },
       "original": {
@@ -38,11 +38,11 @@
     },
     "dotfiles-private": {
       "locked": {
-        "lastModified": 1796458718,
-        "narHash": "sha256-DBDY+o3tEDQ66NE+sWn7h3aRGhzJYH0nWZNwyBNDHxI=",
+        "lastModified": 1796460396,
+        "narHash": "sha256-JdsRRF34NNqkYU5DMnOOp9paFPKK7WzwVhI7xv6AEmU=",
         "ref": "refs/heads/main",
-        "rev": "bb06d74890375d931d72baadb29ae9f21bcb24f6",
-        "revCount": 11,
+        "rev": "ff43d1517162ed02afccdaa160a2b1e2138dddf1",
+        "revCount": 12,
         "type": "git",
         "url": "https://github.com/h-michael/dotfiles-private.git"
       },
@@ -76,11 +76,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796067365,
-        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
+        "lastModified": 1796442867,
+        "narHash": "sha256-vc76y0ChESUL4pTXJ+PNvgVJLDvauOrU27hgawpK3bQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "475da2fb56cd614867ca5609822d0423463df245",
+        "rev": "945015d13ccc171a2d58cc5dff9c0ed4331549e1",
         "type": "github"
       },
       "original": {
@@ -92,11 +92,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796009367,
-        "narHash": "sha256-gxzydX7Fzv05DYABur5VB/qZtNrj6lEris2qdD2IuaE=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "8ffbc60b79e394393670d18a3c9a6b3d72aac6eb",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
@@ -123,11 +123,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1796020869,
-        "narHash": "sha256-jUnXp3BS27F5TjsJ9xoY1wd+FWLFX8XU2AI+4c2gSBo=",
+        "lastModified": 1796090349,
+        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "7687e73ff4391c39d61e37f5628756e47bfb0cdf",
+        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
         "type": "github"
       },
       "original": {
@@ -144,11 +144,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796094808,
-        "narHash": "sha256-/9cOUN28gRf4eBA8sDJVfKwNCYJYyqlwhpKQWIGlAgE=",
+        "lastModified": 1796460444,
+        "narHash": "sha256-D4/As5LfgbkaklT1niwfnYaIeT/li06i4jvanAvStVg=",
         "owner": "getpaseo",
         "repo": "paseo",
-        "rev": "66b57ed3b358a00aebba9a429a14ef09938b79a6",
+        "rev": "ecbc36004517d4c4bc8cbb5fe2d2ab6d6c968463",
         "type": "github"
       },
       "original": {
