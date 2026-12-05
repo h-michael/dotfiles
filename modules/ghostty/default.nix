@@ -18,11 +18,11 @@ in
       command = ${fishPath} --login --interactive
 
       # Platform-specific settings
-      ${lib.optionalString pkgs.stdenv.isDarwin ''
+      ${lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
         font-size = 14
         fullscreen = true
       ''}
-      ${lib.optionalString pkgs.stdenv.isLinux ''
+      ${lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
         font-size = 16
         fullscreen = false
         # Font rendering (Linux/FreeType only)

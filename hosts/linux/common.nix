@@ -80,7 +80,6 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
-    jack.enable = true;
     alsa.enable = true;
   };
 
@@ -226,6 +225,7 @@
     radeontop
     ddcutil
     v4l-utils
+    pipewire.jack # pw-jack wrapper for apps that need JACK
   ];
 
   fonts.packages = with pkgs; [

@@ -45,7 +45,7 @@ let
           pkgs.findutils
           pkgs.tmux
         ]
-        ++ lib.optional pkgs.stdenv.isLinux pkgs.procps
+        ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.procps
       )
     }:/usr/bin:/bin
     # No server running means nothing to save; exit cleanly so the timer
@@ -143,7 +143,7 @@ in
   # enabled by default on Darwin, systemd.user on Linux), so gate the values
   # with mkIf. Gating the attribute names themselves (optionalAttrs / //)
   # makes the module's shape depend on pkgs and triggers infinite recursion.
-  launchd.agents.tmux-resurrect-save = lib.mkIf pkgs.stdenv.isDarwin {
+  launchd.agents.tmux-resurrect-save = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
     config = {
       ProgramArguments = [ "${resurrectSave}" ];
@@ -152,14 +152,14 @@ in
     };
   };
 
-  systemd.user.services.tmux-resurrect-save = lib.mkIf pkgs.stdenv.isLinux {
+  systemd.user.services.tmux-resurrect-save = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     Unit.Description = "Save tmux sessions with tmux-resurrect";
     Service = {
       Type = "oneshot";
       ExecStart = "${resurrectSave}";
     };
   };
-  systemd.user.timers.tmux-resurrect-save = lib.mkIf pkgs.stdenv.isLinux {
+  systemd.user.timers.tmux-resurrect-save = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     Unit.Description = "Periodic tmux-resurrect save";
     Timer = {
       OnBootSec = "${toString resurrectSaveIntervalSec}s";
