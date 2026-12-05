@@ -87,6 +87,7 @@
     pkgs.unstable.opencode # AI coding agent (unstable version)
     pkgs.unstable.antigravity-ide-fhs
     pkgs.unstable.antigravity-cli
+    pkgs.unstable.antigravity-hub # Antigravity 2.0 app (binary: antigravity)
     obsidian # Knowledge base and note-taking
     enpass # Password manager
 
