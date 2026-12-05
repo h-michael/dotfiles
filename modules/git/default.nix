@@ -17,7 +17,7 @@
     settings = {
       user = {
         name = "Hirokazu Hata";
-        email = "h.hata.ai.t@gmail.com";
+        email = "h-michael@h-michael.com";
       };
       # A relative include.path resolves against the file containing it
       # (~/.config/git/config), so spell out the home directory.
