@@ -28,6 +28,15 @@ let
       ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced || true
     fi
   '';
+
+  # Idle suspend gate used by the idle daemons below: suspend only
+  # on battery. On AC the machine never falls asleep on its own;
+  # explicit manual suspends do not pass through here.
+  suspendOnBattery = pkgs.writeShellScriptBin "suspend-on-battery" ''
+    if [ "$(cat /sys/class/power_supply/AC/online)" != 1 ]; then
+      exec ${pkgs.systemd}/bin/systemctl suspend-then-hibernate
+    fi
+  '';
 in
 
 {
@@ -63,13 +72,13 @@ in
 
   networking.hostName = "t495s";
 
-  # This laptop suspends after 1h idle; the desktop hosts must not
-  # auto-suspend, so none of this goes into the shared modules.
-  # logind covers sessions that report an idle hint; the idle daemons
-  # below cover Hyprland and niri, which track idle themselves.
+  # This laptop suspends after 1h idle on battery; the desktop hosts
+  # must not auto-suspend, so none of this goes into the shared
+  # modules. logind cannot condition its idle action on the power
+  # source, so the idle daemons below own idle suspend and gate it
+  # on AC through suspendOnBattery; logind's own idle action is off.
   services.logind.settings.Login = {
-    IdleAction = "suspend-then-hibernate";
-    IdleActionSec = "1h";
+    IdleAction = "ignore";
   };
 
   # Wi-Fi power saving on this laptop (NetworkManager default is off
@@ -122,6 +131,8 @@ in
   '';
 
   home-manager.users.${username} = {
+    home.packages = [ suspendOnBattery ];
+
     xdg.configFile."hypr/hyprland.local.lua".source = ./hyprland.local.lua;
 
     # Hyprland: the t495s variant of the shared hypridle.conf, with an
@@ -137,7 +148,7 @@ in
         "timeout 600 '${pkgs.swaylock}/bin/swaylock -f'"
         "timeout 600 'niri msg action power-off-monitors'"
         "resume 'niri msg action power-on-monitors'"
-        "timeout 3600 '${pkgs.systemd}/bin/systemctl suspend-then-hibernate'"
+        "timeout 3600 '${suspendOnBattery}/bin/suspend-on-battery'"
         "before-sleep '${pkgs.swaylock}/bin/swaylock -f'"
       ]
     );
