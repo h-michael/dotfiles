@@ -72,7 +72,7 @@ in
 
   networking.hostName = "t495s";
 
-  # This laptop suspends after 1h idle on battery; the desktop hosts
+  # This laptop suspends after 15min idle on battery; the desktop hosts
   # must not auto-suspend, so none of this goes into the shared
   # modules. logind cannot condition its idle action on the power
   # source, so the idle daemons below own idle suspend and gate it
@@ -136,19 +136,19 @@ in
     xdg.configFile."hypr/hyprland.local.lua".source = ./hyprland.local.lua;
 
     # Hyprland: the t495s variant of the shared hypridle.conf, with an
-    # added 1h suspend listener (see hosts/t495s/hypridle.conf).
+    # added 15min suspend listener (see hosts/t495s/hypridle.conf).
     xdg.configFile."hypr/hypridle-t495s.conf".source = ./hypridle.conf;
     systemd.user.services.hypridle.Service.ExecStart =
       lib.mkForce "${pkgs.hypridle}/bin/hypridle -c %h/.config/hypr/hypridle-t495s.conf";
 
-    # niri: the shared swayidle timeouts plus a 1h suspend timeout.
+    # niri: the shared swayidle timeouts plus a 15min suspend timeout.
     systemd.user.services.swayidle.Service.ExecStart = lib.mkForce (
       builtins.concatStringsSep " " [
         "${pkgs.swayidle}/bin/swayidle -w"
         "timeout 600 '${pkgs.swaylock}/bin/swaylock -f'"
         "timeout 600 'niri msg action power-off-monitors'"
         "resume 'niri msg action power-on-monitors'"
-        "timeout 3600 '${suspendOnBattery}/bin/suspend-on-battery'"
+        "timeout 900 '${suspendOnBattery}/bin/suspend-on-battery'"
         "before-sleep '${pkgs.swaylock}/bin/swaylock -f'"
       ]
     );
