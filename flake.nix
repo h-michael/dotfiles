@@ -234,12 +234,29 @@
       # Formatter for `nix fmt`
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
+      # Custom packages on their own, so scripts/update-pkg.sh can
+      # build-verify a single package with `nix build .#<pkg>`.
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = [ self.overlays.custom-packages ];
+          };
+        in
+        {
+          inherit (pkgs) mise cica-font;
+        }
+      );
+
       # Development shell
       devShells = forAllSystems (system: {
         default = nixpkgs.legacyPackages.${system}.mkShell {
           packages = with nixpkgs.legacyPackages.${system}; [
             nil
             nixfmt
+            curl
+            jq
           ];
         };
       });

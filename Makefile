@@ -1,4 +1,4 @@
-.PHONY: switch build test update clean nix-gc help setup news diff \
+.PHONY: switch build test update pkg-update clean nix-gc help setup news diff \
 	brew-update brew-outdated brew-info brew-upgrade brew-check
 
 # Host auto-detection
@@ -26,6 +26,8 @@ help:
 	@echo ""
 	@echo "Maintenance:"
 	@echo "  make update         - Update flake inputs"
+	@echo "  make pkg-update     - Update custom packages (pkgs/sources.json)"
+	@echo "                        Or a single one: make pkg-update PKG=mise"
 	@echo "  make clean          - Remove old generations"
 	@echo "  make nix-gc         - Garbage collect nix store"
 	@echo "                        Or keep latest NixOS generations (KEEP=15)"
@@ -112,6 +114,13 @@ endif
 # Maintenance
 update:
 	nix flake update
+
+pkg-update:
+	@if [ -n "$(PKG)" ]; then \
+		./scripts/update-pkg.sh "$(PKG)" $(VERSION); \
+	else \
+		./scripts/update-pkg.sh --all; \
+	fi
 
 clean:
 	sudo nix-collect-garbage -d

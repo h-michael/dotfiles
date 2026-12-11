@@ -4,13 +4,32 @@
   fetchzip,
 }:
 
-stdenvNoCC.mkDerivation rec {
+let
+  # Version and hash live in ./sources.json, the single source shared
+  # with mise and scripts/update-pkg.sh.
+  sources = (lib.importJSON ./sources.json).cica-font;
+
+  inherit (sources) version;
+
+  tag = "${sources.tagPrefix}${version}";
+
+  url =
+    lib.replaceStrings
+      [ "{repo}" "{tag}" "{version}" ]
+      [
+        sources.repo
+        tag
+        version
+      ]
+      sources.urlTemplate;
+in
+stdenvNoCC.mkDerivation {
   pname = "cica";
-  version = "5.0.3";
+  inherit version;
 
   src = fetchzip {
-    url = "https://github.com/miiton/Cica/releases/download/v${version}/Cica_v${version}.zip";
-    hash = "sha256-BtDnfWCfD9NE8tcWSmk8ciiInsspNPTPmAdGzpg62SM=";
+    inherit url;
+    hash = sources.assets.src.hash;
     stripRoot = false;
   };
 
