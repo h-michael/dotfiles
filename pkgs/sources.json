@@ -1,0 +1,39 @@
+{
+  "mise": {
+    "repo": "jdx/mise",
+    "tagPrefix": "v",
+    "fetcher": "fetchurl",
+    "version": "2026.12.6",
+    "urlTemplate": "https://github.com/{repo}/releases/download/{tag}/mise-v{version}-{name}.tar.gz",
+    "assets": {
+      "x86_64-linux": {
+        "name": "linux-x64-musl",
+        "hash": "sha256-Y/EbOXNBFh2jV4kN90Rgbq5HNPit+pJT/+/GwQZZBCQ="
+      },
+      "aarch64-linux": {
+        "name": "linux-arm64-musl",
+        "hash": "sha256-4y7isUsVduyTTh+vcRsIfyo4uFQEz0fNo4i8XSKUiYY="
+      },
+      "x86_64-darwin": {
+        "name": "macos-x64",
+        "hash": "sha256-BItveFjGbvwdhikRBFot9R36ovKxP4+9t931r3UGqdk="
+      },
+      "aarch64-darwin": {
+        "name": "macos-arm64",
+        "hash": "sha256-bSJ7sQWhawHUpgs8kcKp5leHZX2++zDFVptmVI0GTlE="
+      }
+    }
+  },
+  "cica-font": {
+    "repo": "miiton/Cica",
+    "tagPrefix": "v",
+    "fetcher": "fetchzip",
+    "version": "5.0.3",
+    "urlTemplate": "https://github.com/{repo}/releases/download/{tag}/Cica_v{version}.zip",
+    "assets": {
+      "src": {
+        "hash": "sha256-BtDnfWCfD9NE8tcWSmk8ciiInsspNPTPmAdGzpg62SM="
+      }
+    }
+  }
+}
