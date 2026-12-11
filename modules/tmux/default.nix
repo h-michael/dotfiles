@@ -17,10 +17,6 @@ let
   resurrectDir = "${resurrect}/share/tmux-plugins/resurrect";
   copyPaneDir = inputs.tmux-copy-pane;
 
-  # Candidate replacement for resurrect. Installed only (no daemon,
-  # bootstrap, or agent hooks yet), so both can be compared side by side.
-  lazyTmux = pkgs.lazy-tmux;
-
   # Periodic resurrect save driven by an OS timer instead of tmux-continuum.
   #
   # continuum has no timer of its own: it appends #(continuum_save.sh) to
@@ -136,7 +132,6 @@ in
     pkgs.tmux
     prefixHighlight
     resurrect
-    lazyTmux
   ];
 
   # Both option trees exist on every platform in Home Manager (launchd is

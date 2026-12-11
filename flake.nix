@@ -176,7 +176,6 @@
         openexr-fix = import ./overlays/openexr-fix.nix;
         custom-packages = final: prev: {
           cica-font = final.callPackage ./pkgs/cica-font.nix { };
-          lazy-tmux = final.callPackage ./pkgs/lazy-tmux.nix { };
         };
         # As of 2026-10, nixos-26.05 had no Neovim backports after 0.12.4,
         # while unstable picks up each release within days and is still
