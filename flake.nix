@@ -79,6 +79,7 @@
         self.overlays.tmux-master
         self.overlays.custom-packages
         self.overlays.vscode-langservers-fix
+        self.overlays.openexr-fix
         self.overlays.neovim-unstable
       ];
 
@@ -172,6 +173,7 @@
         uhk-agent-fix = import ./overlays/uhk-agent-fix.nix;
         tmux-master = import ./overlays/tmux-master.nix;
         vscode-langservers-fix = import ./overlays/vscode-langservers-fix.nix;
+        openexr-fix = import ./overlays/openexr-fix.nix;
         custom-packages = final: prev: {
           cica-font = final.callPackage ./pkgs/cica-font.nix { };
           lazy-tmux = final.callPackage ./pkgs/lazy-tmux.nix { };
