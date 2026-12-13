@@ -41,6 +41,11 @@
 
     # Private companion config: modules that are not published.
     dotfiles-private.url = "git+https://github.com/h-michael/dotfiles-private.git";
+
+    microvm = {
+      url = "github:microvm-nix/microvm.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
