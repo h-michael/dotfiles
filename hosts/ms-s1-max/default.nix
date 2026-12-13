@@ -97,10 +97,10 @@
     "iommu=pt"
     # Let the GPU map system RAM through GTT, up to MemTotal - 4 GiB,
     # instead of relying on a large BIOS VRAM carve-out. The pair only
-    # takes effect with the BIOS UMA frame buffer at its 512 MiB
-    # minimum; ttm.pages_limit is the same ceiling in 4 KiB pages.
-    "amdgpu.gttsize=121539"
-    "ttm.pages_limit=31113984"
+    # takes effect with the BIOS UMA frame buffer at its minimum
+    # (1 GiB on this board); ttm.pages_limit is the same ceiling in 4 KiB pages.
+    "amdgpu.gttsize=123337"
+    "ttm.pages_limit=31574272"
   ];
 
   # Apple Magic Keyboard: F1-F12 as default function keys
