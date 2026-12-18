@@ -38,11 +38,11 @@
     },
     "dotfiles-private": {
       "locked": {
-        "lastModified": 1797183826,
-        "narHash": "sha256-zt+HbQMV/Jy/AMKoqNeuUv5KHAdo3Omvf0JH1Ov7TEw=",
+        "lastModified": 1797588066,
+        "narHash": "sha256-/0OChPnSE6bJArzEi5NCfxhfowOc7cHIdsyjY/H0YTc=",
         "ref": "refs/heads/main",
-        "rev": "4338e1c25052210e3587825ab43bc21b6fb6b593",
-        "revCount": 34,
+        "rev": "c03d369ec5f69000c06142cc8540733b989e66fd",
+        "revCount": 36,
         "type": "git",
         "url": "https://github.com/h-michael/dotfiles-private.git"
       },
