@@ -245,11 +245,6 @@ vim.o.winborder = "rounded"
 
 opt.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 
-vim.g.loaded_python_provider = 0
-vim.g.loaded_python3_provider = 0
-vim.g.loaded_node_provider = 0
-vim.g.loaded_ruby_provider = 0
-
 vim.diagnostic.config({
 	virtual_text = {
 		-- virt_text_pos = 'eol'

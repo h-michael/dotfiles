@@ -74,7 +74,7 @@ export CLOUDSDK_PYTHON_SITEPACKAGES=1
 export DEIN_CACHE_PATH=$XDG_CACHE_HOME/dein-nvim/.cache
 export NVIM_SHARED_PATH=$HOME/.local/share/nvim
 # stdpath("log"), where Neovim writes lsp.log
-export LSP_LOG_PATH=$HOME/.local/state/nvim/lsp.log
+export LSP_LOG_PATH=$HOME/.local/state/nvim/logs/lsp.log
 
 # CMake
 export CMAKE_EXPORT_COMPILE_COMMANDS=ON

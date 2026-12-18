@@ -194,7 +194,8 @@
     htop
     tmux
     vim
-    neovim
+    # Same Neovim as the user profile (modules/nvim), for root shells.
+    unstable.neovim-unwrapped
     unzip
     zip
     tree

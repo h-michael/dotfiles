@@ -85,7 +85,6 @@
         self.overlays.custom-packages
         self.overlays.vscode-langservers-fix
         self.overlays.openexr-fix
-        self.overlays.neovim-unstable
       ];
 
       # Unstable packages for NixOS services
@@ -182,12 +181,6 @@
         custom-packages = final: prev: {
           cica-font = final.callPackage ./pkgs/cica-font.nix { };
           mise = final.callPackage ./pkgs/mise.nix { };
-        };
-        # As of 2026-10, nixos-26.05 had no Neovim backports after 0.12.4,
-        # while unstable picks up each release within days and is still
-        # served from cache.nixos.org.
-        neovim-unstable = final: prev: {
-          neovim-unwrapped = final.unstable.neovim-unwrapped;
         };
       };
 

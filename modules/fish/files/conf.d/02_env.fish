@@ -93,7 +93,7 @@ set -gx CLOUDSDK_PYTHON_SITEPACKAGES 1
 set -gx DEIN_CACHE_PATH $XDG_CACHE_HOME/dein-nvim/.cache
 set -gx NVIM_SHARED_PATH $HOME/.local/share/nvim
 # stdpath("log"), where Neovim writes lsp.log
-set -gx LSP_LOG_PATH $HOME/.local/state/nvim/lsp.log
+set -gx LSP_LOG_PATH $HOME/.local/state/nvim/logs/lsp.log
 
 # CMake
 set -gx CMAKE_EXPORT_COMPILE_COMMANDS ON
