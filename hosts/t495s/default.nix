@@ -37,6 +37,15 @@ let
       exec ${pkgs.systemd}/bin/systemctl suspend-then-hibernate
     fi
   '';
+
+  # Opens the ms-s1-max Plasma desktop in a window here, for the
+  # duration of one connection. See hosts/t495s/ms-desktop.ts.
+  msDesktop = pkgs.writeTextFile {
+    name = "ms-desktop";
+    text = builtins.readFile ./ms-desktop.ts;
+    executable = true;
+    destination = "/bin/ms-desktop";
+  };
 in
 
 {
@@ -131,7 +140,11 @@ in
   '';
 
   home-manager.users.${username} = {
-    home.packages = [ suspendOnBattery ];
+    home.packages = [
+      suspendOnBattery
+      msDesktop
+      pkgs.freerdp
+    ];
 
     xdg.configFile."hypr/hyprland.local.lua".source = ./hyprland.local.lua;
 
