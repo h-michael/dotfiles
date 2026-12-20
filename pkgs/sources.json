@@ -40,8 +40,8 @@
     "repo": "ggml-org/llama.cpp",
     "tagPrefix": "b",
     "releaseTagPattern": "^b[0-9]+$",
-    "version": "13526",
-    "rev": "d2413cefa0463c8ca4750225398f711067d46bd1",
+    "version": "13534",
+    "rev": "f81a5a79b057ddc4f09ca02718eaa037b16dc07b",
     "buildTargets": [
       "llama-cpp-vulkan",
       "llama-cpp-rocm"
@@ -51,7 +51,7 @@
       "src": {
         "fetcher": "fetchzip",
         "urlTemplate": "https://github.com/{repo}/archive/{rev}.tar.gz",
-        "hash": "sha256-zekbQjVK9uAWAMNlfnEW0QouHeKAQPxniXZ2CmmA/og="
+        "hash": "sha256-Wuoc4WJWdQOSC/GL4Dv2cUJX+DYv2jwcP9EOyygWlns="
       }
     }
   },
