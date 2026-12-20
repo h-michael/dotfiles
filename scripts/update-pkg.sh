@@ -9,7 +9,9 @@
 #
 # <pkg> is a key of pkgs/sources.json. Without an
 # explicit version, the latest GitHub release is used. --check only
-# reports whether an update is available.
+# reports whether an update is available. A package marked
+# excludeFromAll is updated only when named explicitly; --check
+# --all still reports it.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -44,33 +46,87 @@ done
 }
 
 expand_url() {
-  # $1=urlTemplate $2=repo $3=tag $4=version $5=name
+  # $1=urlTemplate $2=repo $3=tag $4=version $5=name $6=rev
   local url="$1"
   url="${url//\{repo\}/$2}"
   url="${url//\{tag\}/$3}"
   url="${url//\{version\}/$4}"
   url="${url//\{name\}/$5}"
+  url="${url//\{rev\}/$6}"
   printf '%s' "$url"
 }
 
+# GitHub API request, authenticated when a token is available.
+github_api() {
+  local auth=()
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+  fi
+  curl -fsSL "${auth[@]}" "https://api.github.com/$1"
+}
+
+# Rewrite a JSON file through jq, replacing it only when jq succeeds.
+rewrite_json() {
+  local file="$1"
+  shift
+  jq "$@" "$file" >"$file.new" && mv "$file.new" "$file"
+}
+
+# State of the update in progress: a rewritten sources.json awaiting
+# its build verification, the copy to restore, and scratch files.
+pending_tmp=""
+pending_backup=""
+
+cleanup_update() {
+  if [ -n "$pending_backup" ] && [ -f "$pending_backup" ]; then
+    mv "$pending_backup" "$SOURCES"
+  fi
+  if [ -n "$pending_tmp" ]; then
+    rm -f "$pending_tmp" "$pending_tmp.new"
+  fi
+  pending_tmp=""
+  pending_backup=""
+}
+
 update_one() {
+  # Restore sources.json on any exit that leaves an update unverified,
+  # including an interrupt during the build. Installed here rather
+  # than at the top because a subshell does not run the parent's EXIT
+  # trap, and --all runs each package in one.
+  trap cleanup_update EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
   local pkg="$1" want_version="$2"
   local repo tag_prefix fetcher current template new_version tag
   repo=$(jq -r --arg p "$pkg" '.[$p].repo' "$SOURCES")
-  tag_prefix=$(jq -r --arg p "$pkg" '.[$p].tagPrefix' "$SOURCES")
-  fetcher=$(jq -r --arg p "$pkg" '.[$p].fetcher' "$SOURCES")
+  tag_prefix=$(jq -r --arg p "$pkg" '.[$p].tagPrefix // ""' "$SOURCES")
+  fetcher=$(jq -r --arg p "$pkg" '.[$p].fetcher // ""' "$SOURCES")
   current=$(jq -r --arg p "$pkg" '.[$p].version' "$SOURCES")
-  template=$(jq -r --arg p "$pkg" '.[$p].urlTemplate' "$SOURCES")
+  template=$(jq -r --arg p "$pkg" '.[$p].urlTemplate // ""' "$SOURCES")
 
   if [ -n "$want_version" ]; then
     new_version="$want_version"
   else
-    local auth=()
-    if [ -n "${GITHUB_TOKEN:-}" ]; then
-      auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+    local tag_name pattern
+    pattern=$(jq -r --arg p "$pkg" '.[$p].releaseTagPattern // ""' "$SOURCES")
+    if [ -n "$pattern" ]; then
+      # The newest release whose tag matches, for repositories whose
+      # latest release is a different kind of tag than the pinned one.
+      # Drafts are skipped and the version after the prefix is compared
+      # numerically, so the order the API returns does not decide.
+      tag_name=$(github_api "repos/$repo/releases?per_page=100" \
+        | jq -r --arg re "$pattern" --arg prefix "$tag_prefix" '
+            [.[] | select((.draft | not) and (.tag_name | test($re))) | .tag_name]
+            | if length == 0 then ""
+              else max_by((ltrimstr($prefix) | tonumber?) // 0)
+              end')
+      if [ -z "$tag_name" ]; then
+        echo "$pkg: no release tag matches '$pattern'" >&2
+        return 1
+      fi
+    else
+      tag_name=$(github_api "repos/$repo/releases/latest" | jq -r .tag_name)
     fi
-    local tag_name
-    tag_name=$(curl -fsSL "${auth[@]}" "https://api.github.com/repos/$repo/releases/latest" | jq -r .tag_name)
     case "$tag_name" in
       "$tag_prefix"*) ;;
       *) echo "$pkg: unexpected tag '$tag_name' (prefix '$tag_prefix' expected)" >&2; return 1 ;;
@@ -82,58 +138,110 @@ update_one() {
     echo "$pkg: already at $current"
     return 0
   fi
+  # A resolved version never moves a pin backwards. An explicitly
+  # named version may, and versions that are not plain numbers keep
+  # the release order.
+  if [ -z "$want_version" ] \
+    && [[ "$new_version" =~ ^[0-9]+$ ]] && [[ "$current" =~ ^[0-9]+$ ]] \
+    && [ "$new_version" -lt "$current" ]; then
+    echo "$pkg: already at $current (newest matching release is $new_version)"
+    return 0
+  fi
   echo "$pkg: $current -> $new_version"
   if [ "$check_only" = 1 ]; then
     return 0
   fi
   tag="$tag_prefix$new_version"
 
+  # A package that records a revision gets it resolved from the
+  # tag. The commits endpoint answers with the commit for both
+  # lightweight and annotated tags.
+  local rev=""
+  if jq -e --arg p "$pkg" '.[$p] | has("rev")' "$SOURCES" >/dev/null; then
+    rev=$(github_api "repos/$repo/commits/$tag" | jq -r '.sha')
+    if [ -z "$rev" ] || [ "$rev" = "null" ]; then
+      echo "$pkg: could not resolve $tag to a commit; sources.json unchanged" >&2
+      return 1
+    fi
+  fi
+
   # Prefetch every asset first; touch sources.json only if all succeed.
   local keys key name url hash_args hash
   keys=$(jq -r --arg p "$pkg" '.[$p].assets | keys[]' "$SOURCES")
   local tmp_json
   tmp_json=$(mktemp)
+  pending_tmp="$tmp_json"
   cp "$SOURCES" "$tmp_json"
   for key in $keys; do
     name=$(jq -r --arg p "$pkg" --arg k "$key" '.[$p].assets[$k].name // ""' "$SOURCES")
-    url=$(expand_url "$template" "$repo" "$tag" "$new_version" "$name")
+    # An asset may override the package's URL template and fetcher.
+    local asset_template asset_fetcher
+    asset_template=$(jq -r --arg p "$pkg" --arg k "$key" '.[$p].assets[$k].urlTemplate // ""' "$SOURCES")
+    asset_fetcher=$(jq -r --arg p "$pkg" --arg k "$key" '.[$p].assets[$k].fetcher // ""' "$SOURCES")
+    url=$(expand_url "${asset_template:-$template}" "$repo" "$tag" "$new_version" "$name" "$rev")
     hash_args=(nix store prefetch-file --json)
-    if [ "$fetcher" = "fetchzip" ]; then
+    if [ "${asset_fetcher:-$fetcher}" = "fetchzip" ]; then
       hash_args+=(--unpack)
     fi
     echo "$pkg: prefetch $key ($url)"
-    if ! hash=$("${hash_args[@]}" "$url" | jq -r .hash); then
+    if ! hash=$("${hash_args[@]}" "$url" | jq -r .hash) \
+      || [ -z "$hash" ] || [ "$hash" = "null" ]; then
       echo "$pkg: prefetch failed for $key; sources.json unchanged" >&2
-      rm -f "$tmp_json"
       return 1
     fi
-    jq --arg p "$pkg" --arg k "$key" --arg h "$hash" \
-      '.[$p].assets[$k].hash = $h' "$tmp_json" >"$tmp_json.new"
-    mv "$tmp_json.new" "$tmp_json"
+    rewrite_json "$tmp_json" --arg p "$pkg" --arg k "$key" --arg h "$hash" \
+      '.[$p].assets[$k].hash = $h'
   done
-  jq --arg p "$pkg" --arg v "$new_version" '.[$p].version = $v' \
-    "$tmp_json" >"$tmp_json.new"
-  mv "$tmp_json.new" "$tmp_json"
+  rewrite_json "$tmp_json" --arg p "$pkg" --arg v "$new_version" --arg r "$rev" \
+    '.[$p].version = $v | if $r == "" then . else .[$p].rev = $r end'
 
   local backup
   backup=$(mktemp)
   cp "$SOURCES" "$backup"
+  pending_backup="$backup"
   mv "$tmp_json" "$SOURCES"
+  pending_tmp=""
 
-  if nix build ".#$pkg" --no-link; then
+  # Packages that produce several flake outputs list them all, so an
+  # update is only kept when every one of them still builds.
+  local targets=()
+  local t
+  for t in $(jq -r --arg p "$pkg" '.[$p].buildTargets // [$p] | .[]' "$SOURCES"); do
+    targets+=(".#$t")
+  done
+  if nix build "${targets[@]}" --no-link; then
     echo "$pkg: updated to $new_version and build verified"
     rm -f "$backup"
+    pending_backup=""
   else
     echo "$pkg: build failed; sources.json restored" >&2
-    mv "$backup" "$SOURCES"
+    cleanup_update
     return 1
   fi
 }
 
 if [ "$target" = "--all" ]; then
   status=0
-  for pkg in $(jq -r 'keys[]' "$SOURCES"); do
-    update_one "$pkg" "" || status=1
+  # Checking costs one API request, so it covers every package;
+  # updating skips the ones marked excludeFromAll.
+  if [ "$check_only" = 1 ]; then
+    packages=$(jq -r 'keys[]' "$SOURCES")
+  else
+    packages=$(jq -r 'keys[] as $k | select(.[$k].excludeFromAll != true) | $k' "$SOURCES")
+  fi
+  for pkg in $packages; do
+    # A function on the left of || runs with errexit disabled all the
+    # way down, so each package gets a subshell of its own and the
+    # status is read afterwards.
+    set +e
+    ( set -e; update_one "$pkg" "" )
+    rc=$?
+    set -e
+    case "$rc" in
+      0) ;;
+      130 | 143) exit "$rc" ;;
+      *) status=1 ;;
+    esac
   done
   exit "$status"
 fi

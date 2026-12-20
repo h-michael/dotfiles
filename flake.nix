@@ -181,6 +181,8 @@
         custom-packages = final: prev: {
           cica-font = final.callPackage ./pkgs/cica-font.nix { };
           mise = final.callPackage ./pkgs/mise.nix { };
+          llama-cpp-vulkan = final.callPackage ./pkgs/llama-cpp.nix { backend = "vulkan"; };
+          llama-cpp-rocm = final.callPackage ./pkgs/llama-cpp.nix { backend = "rocm"; };
         };
       };
 
@@ -244,6 +246,9 @@
         in
         {
           inherit (pkgs) mise cica-font;
+        }
+        // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          inherit (pkgs) llama-cpp-vulkan llama-cpp-rocm;
         }
       );
 
