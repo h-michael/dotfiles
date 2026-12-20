@@ -3,24 +3,24 @@
     "repo": "jdx/mise",
     "tagPrefix": "v",
     "fetcher": "fetchurl",
-    "version": "2026.12.6",
+    "version": "2026.12.14",
     "urlTemplate": "https://github.com/{repo}/releases/download/{tag}/mise-v{version}-{name}.tar.gz",
     "assets": {
       "x86_64-linux": {
         "name": "linux-x64-musl",
-        "hash": "sha256-Y/EbOXNBFh2jV4kN90Rgbq5HNPit+pJT/+/GwQZZBCQ="
+        "hash": "sha256-qjzxOtcLF9ZqIkvmTwDIxlUWPWxze9/6uX5SRo+uL2w="
       },
       "aarch64-linux": {
         "name": "linux-arm64-musl",
-        "hash": "sha256-4y7isUsVduyTTh+vcRsIfyo4uFQEz0fNo4i8XSKUiYY="
+        "hash": "sha256-JRwyCkk3tNRMcIZ98Lk2ZNT45QlFqrKcAOKPjfP5Vms="
       },
       "x86_64-darwin": {
         "name": "macos-x64",
-        "hash": "sha256-BItveFjGbvwdhikRBFot9R36ovKxP4+9t931r3UGqdk="
+        "hash": "sha256-FFViZfhHU42aClo8QPwvcOeAKpTOLmn6O+57+vEdKv0="
       },
       "aarch64-darwin": {
         "name": "macos-arm64",
-        "hash": "sha256-bSJ7sQWhawHUpgs8kcKp5leHZX2++zDFVptmVI0GTlE="
+        "hash": "sha256-V+5IuDRBtIzsq4S4gDfxFGIb76l+wLZ+ugXRCmMVVUg="
       }
     }
   },
