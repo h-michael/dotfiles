@@ -54,5 +54,35 @@
         "hash": "sha256-zekbQjVK9uAWAMNlfnEW0QouHeKAQPxniXZ2CmmA/og="
       }
     }
+  },
+  "loom": {
+    "repo": "ROCm/hrx-system",
+    "branch": "main",
+    "requiredWorkflows": [
+      "cmake_postsubmit.yml"
+    ],
+    "version": "0-unstable-2026-12-20",
+    "rev": "8a0e20004744486e535b469c041a245f8591be42",
+    "buildTargets": [
+      "loom"
+    ],
+    "excludeFromAll": true,
+    "assets": {
+      "src": {
+        "fetcher": "fetchzip",
+        "urlTemplate": "https://github.com/{repo}/archive/{rev}.tar.gz",
+        "hash": "sha256-ELOFeUIt52cIOLqVWVw4mVCG4byqYHCC4IjGejVfNlc="
+      },
+      "deps": {
+        "fetcher": "fixedOutput",
+        "passthru": "deps",
+        "hash": "sha256-GOUMx81BvlVjpqlqPQgfNC7sEsl3rNmiMJIM2V5NLUE="
+      },
+      "pnpmDeps": {
+        "fetcher": "fixedOutput",
+        "passthru": "pnpmDeps",
+        "hash": "sha256-yMbgVbBUiB7XTgebPcAO0eZzzZsz8JG1/+G9hUI7qX4="
+      }
+    }
   }
 }

@@ -183,6 +183,7 @@
           mise = final.callPackage ./pkgs/mise.nix { };
           llama-cpp-vulkan = final.callPackage ./pkgs/llama-cpp.nix { backend = "vulkan"; };
           llama-cpp-rocm = final.callPackage ./pkgs/llama-cpp.nix { backend = "rocm"; };
+          loom = final.callPackage ./pkgs/loom.nix { };
         };
       };
 
@@ -249,6 +250,7 @@
         }
         // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
           inherit (pkgs) llama-cpp-vulkan llama-cpp-rocm;
+          inherit (pkgs) loom;
         }
       );
 
