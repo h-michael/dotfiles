@@ -43,6 +43,14 @@
       github = {
         user = "h-michael";
       };
+      # ghq treats the last root as the primary (new clones land there),
+      # so the shared root comes last.
+      ghq = {
+        root = [
+          "/home/h-michael/ghq-private"
+          "/home/h-michael/ghq"
+        ];
+      };
       color = {
         diff = "auto";
         status = "auto";
