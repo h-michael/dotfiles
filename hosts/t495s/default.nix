@@ -165,6 +165,46 @@ in
         "before-sleep '${pkgs.swaylock}/bin/swaylock -f'"
       ]
     );
+
+    # Chrome instance driven by the Hermes agent over CDP, with a
+    # dedicated profile directory. The debugging port stays on
+    # loopback; the VM reaches it through the tunnel below.
+    systemd.user.services.chrome-cdp = {
+      Unit = {
+        Description = "Chrome with CDP on loopback";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
+        ConditionEnvironment = "WAYLAND_DISPLAY";
+      };
+      Service = {
+        Type = "simple";
+        ExecStart = "${pkgs.google-chrome}/bin/google-chrome --remote-debugging-port=9222 --user-data-dir=%h/.local/share/chrome-cdp --remote-allow-origins=* --no-first-run --no-default-browser-check";
+        Restart = "on-failure";
+        RestartSec = 5;
+        Slice = "session.slice";
+      };
+      Install.WantedBy = [
+        "hyprland-session.target"
+        "niri-session.target"
+      ];
+    };
+
+    # Reverse tunnel: the Hermes VM's loopback 9222 is forwarded
+    # to this machine's Chrome CDP port.
+    systemd.user.services.hermes-cdp-tunnel = {
+      Unit = {
+        Description = "Reverse tunnel for Hermes Chrome CDP";
+        After = [ "network-online.target" ];
+        Wants = [ "network-online.target" ];
+      };
+      Service = {
+        Type = "simple";
+        ExecStart = "${pkgs.openssh}/bin/ssh -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=%h/.ssh/known_hosts_hermes -i %h/.ssh/hermes_cdp_tunnel -R 127.0.0.1:9222:127.0.0.1:9222 cdp-tunnel@hermes.ibis-grouper.ts.net";
+        Restart = "always";
+        RestartSec = 5;
+      };
+      Install.WantedBy = [ "default.target" ];
+    };
   };
 
   programs.nix-ld.enable = true;
