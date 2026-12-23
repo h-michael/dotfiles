@@ -47,8 +47,8 @@
       # so the shared root comes last.
       ghq = {
         root = [
-          "/home/h-michael/ghq-private"
-          "/home/h-michael/ghq"
+          "${config.home.homeDirectory}/ghq-private"
+          "${config.home.homeDirectory}/ghq"
         ];
       };
       color = {
