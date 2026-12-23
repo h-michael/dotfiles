@@ -22,6 +22,7 @@
     ../modules/scripts
     ../modules/fastfetch
     ../modules/lefthook
+    ../modules/atuin
   ];
 
   home.stateVersion = "24.05";

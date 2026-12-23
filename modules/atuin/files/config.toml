@@ -1,0 +1,11 @@
+enter_accept = true
+style = "full"
+invert = true
+show_numeric_shortcuts = false
+
+# Keep the up arrow for fish's own prefix history search; atuin opens on
+# ctrl-r only.
+bind_up_arrow = false
+
+[ui]
+columns = ["command"]
