@@ -335,6 +335,8 @@
     amdgpu_top
     rocmPackages.rocm-smi
     rocmPackages.rocminfo
+    rocmPackages.rocprofiler
+    rocmPackages.rocprofiler-sdk
     clinfo
     virt-manager
     virt-viewer
