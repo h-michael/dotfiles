@@ -30,12 +30,6 @@ let
     executable = true;
     destination = "/bin/cc-statusline";
   };
-  ccSubagentStatuslineScript = pkgs.writeTextFile {
-    name = "cc-subagent-statusline";
-    text = bunScript ./files/cc-subagent-statusline.ts;
-    executable = true;
-    destination = "/bin/cc-subagent-statusline";
-  };
   ccHookStopScript = pkgs.writeTextFile {
     name = "cc-hook-stop";
     text = bunScript ./files/cc-hook-stop.ts;
@@ -66,7 +60,6 @@ in
     yankScript
     gitSyncScript
     ccStatuslineScript
-    ccSubagentStatuslineScript
     ccHookStopScript
     ccHookNotificationScript
     geminiHookNotificationScript
