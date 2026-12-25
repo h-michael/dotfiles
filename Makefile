@@ -50,12 +50,12 @@ switch:
 	@if command -v darwin-rebuild >/dev/null 2>&1; then \
 		sudo DARWIN_USERNAME="$$DARWIN_USERNAME" darwin-rebuild switch --flake .#darwin --impure ; \
 	else \
-		sudo DARWIN_USERNAME="$$DARWIN_USERNAME" nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake .#darwin --impure ; \
+		sudo DARWIN_USERNAME="$$DARWIN_USERNAME" nix run --inputs-from . darwin#darwin-rebuild -- switch --flake .#darwin --impure ; \
 	fi
 	@if command -v home-manager >/dev/null 2>&1; then \
 		home-manager switch --flake .#darwin --impure ; \
 	else \
-		nix run home-manager/release-26.05 -- switch --flake .#darwin --impure ; \
+		nix run --inputs-from . home-manager -- switch --flake .#darwin --impure ; \
 	fi
 
 build:
