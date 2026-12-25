@@ -13,6 +13,14 @@
   ];
   nix.settings.max-substitution-jobs = 32;
 
+  # Same retention as the macOS jobs (hosts/darwin, home/darwin.nix).
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
+
   time.timeZone = "Asia/Tokyo";
   i18n.defaultLocale = "en_US.UTF-8";
 
@@ -220,7 +228,7 @@
     swayidle
     fuzzel
     swaybg
-    xwayland-satellite
+    xwayland-satellite # started by niri on demand
     vulkan-tools
     mesa
     radeontop
