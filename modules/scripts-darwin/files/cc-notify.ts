@@ -37,7 +37,8 @@ Options:
   -m, --message TEXT   Notification message
   -S, --sound SOUND    Notification sound (default: Hero)
   -q, --quiet          Always suppress sound
-  --mute-when-active   Suppress sound only when Ghostty is active
+  --mute-when-active   Suppress sound only when Ghostty is active and, inside
+                       herdr, the tab running this command is focused
   -a, --activate ID    App to activate on click
   -h, --help           Show this help message
 
@@ -69,6 +70,27 @@ async function getFrontmostApp(): Promise<string> {
     return new TextDecoder().decode(stdout).trim();
   } catch {
     return "";
+  }
+}
+
+// Ghostty being frontmost does not mean this session is visible: herdr may be
+// showing another tab. Returns true when that cannot be determined.
+async function isHerdrTabFocused(): Promise<boolean> {
+  const tabId = Deno.env.get("HERDR_TAB_ID");
+  if (!tabId) return true;
+
+  try {
+    const command = new Deno.Command("herdr", {
+      args: ["tab", "get", tabId],
+      stdout: "piped",
+      stderr: "null",
+      signal: AbortSignal.timeout(2000),
+    });
+    const { stdout } = await command.output();
+    const response = JSON.parse(new TextDecoder().decode(stdout));
+    return response.result?.tab?.focused !== false;
+  } catch {
+    return true;
   }
 }
 
@@ -180,10 +202,12 @@ async function main(): Promise<void> {
     sound = "";
   }
 
-  // Suppress sound when Ghostty is active and mute-when-active is enabled
+  // Suppress sound when the session is on screen and mute-when-active is enabled
   if (muteWhenActive && sound) {
     const frontmostApp = await getFrontmostApp();
-    if (frontmostApp.toLowerCase() === "ghostty") {
+    if (
+      frontmostApp.toLowerCase() === "ghostty" && await isHerdrTabFocused()
+    ) {
       sound = "";
     }
   }
