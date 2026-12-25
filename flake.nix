@@ -86,7 +86,7 @@
       ];
 
       mkNixosHost =
-        hostPath:
+        hostName: hostPath:
         nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = {
@@ -118,7 +118,7 @@
                 inputs.plasma-manager.homeModules.plasma-manager
               ];
               home-manager.extraSpecialArgs = {
-                inherit inputs username;
+                inherit inputs username hostName;
               };
             }
           ];
@@ -146,8 +146,8 @@
 
       # NixOS configurations
       nixosConfigurations = {
-        ms-s1-max = mkNixosHost ./hosts/ms-s1-max;
-        t495s = mkNixosHost ./hosts/t495s;
+        ms-s1-max = mkNixosHost "ms-s1-max" ./hosts/ms-s1-max;
+        t495s = mkNixosHost "t495s" ./hosts/t495s;
       };
 
       # nix-darwin configurations for macOS (system only, home-manager is standalone)

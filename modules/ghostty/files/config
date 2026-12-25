@@ -4,7 +4,6 @@ theme = "TokyoNight Night"
 
 # Font selection
 font-family = Cica
-font-family = PlemolJP Console NF Light
 
 # Shell integration features
 # - sudo: Preserve Ghostty terminfo in sudo
