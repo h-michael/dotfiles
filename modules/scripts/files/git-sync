@@ -4,7 +4,8 @@
 #
 # Fast-forwards all local branches to their upstream, and deletes local
 # branches whose upstream was deleted on the remote (if already merged into
-# the current branch). A drop-in replacement for `hub sync`.
+# the current branch). Branches that track another local branch are ignored.
+# A drop-in replacement for `hub sync`.
 #
 # Squash/rebase-merged branches are not detected as merged (that requires
 # querying the GitHub API, which this script intentionally avoids), so such
@@ -48,14 +49,22 @@ worktree_for_branch() {
 git fetch --all --prune
 
 git for-each-ref --format='%(refname:short)' refs/heads/ | while IFS= read -r branch; do
-  upstream=$(git for-each-ref --format='%(upstream:short)' "refs/heads/$branch")
-  [ -z "$upstream" ] && continue
+  upstream=$(git for-each-ref --format='%(upstream)' "refs/heads/$branch")
+  case "$upstream" in
+    refs/remotes/*) ;;
+    *) continue ;;
+  esac
 
-  if ! git show-ref --verify --quiet "refs/remotes/$upstream"; then
-    if git merge-base --is-ancestor "$branch" "$current_branch"; then
+  if ! git show-ref --verify --quiet "$upstream"; then
+    if [ -n "$(worktree_for_branch "$branch")" ]; then
+      echo "warning: '$branch' was deleted on remote, but is checked out, skipping"
+    elif git merge-base --is-ancestor "$branch" "$current_branch"; then
       local_short=$(git rev-parse --short "$branch")
-      git branch -d "$branch"
-      printf '%sDeleted branch %s%s%s (was %s).\n' "$red" "$light_red" "$branch" "$reset" "$local_short"
+      if git branch --quiet -d "$branch"; then
+        printf '%sDeleted branch %s%s%s (was %s).\n' "$red" "$light_red" "$branch" "$reset" "$local_short"
+      else
+        echo "warning: '$branch' was deleted on remote, but could not be deleted, skipping"
+      fi
     else
       echo "warning: '$branch' was deleted on remote, but appears not merged into '$current_branch'"
     fi
