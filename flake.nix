@@ -82,7 +82,6 @@
       # silently misses one.
       sharedOverlays = [
         self.overlays.unstable
-        self.overlays.tmux-master
         self.overlays.custom-packages
       ];
 
@@ -136,7 +135,6 @@
             inherit (final) config;
           };
         };
-        tmux-master = import ./overlays/tmux-master.nix;
         custom-packages = final: prev: {
           cica-font = final.callPackage ./pkgs/cica-font.nix { };
           mise = final.callPackage ./pkgs/mise.nix { };
