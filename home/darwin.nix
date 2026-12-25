@@ -27,6 +27,8 @@
     HOMEBREW_NO_INSECURE_REDIRECT = "1";
     HOMEBREW_VERIFY_ATTESTATIONS = "1";
     HOMEBREW_NO_ANALYTICS = "1";
+    # hosts/darwin sets the same variable for the Nix daemon.
+    DETSYS_IDS_TELEMETRY = "disabled";
   };
 
   # Expire Home Manager and user profile generations older than 14 days,

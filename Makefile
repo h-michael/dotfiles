@@ -100,7 +100,7 @@ determinate-check:
 	determinate-nixd version
 
 determinate-upgrade:
-	sudo determinate-nixd upgrade
+	sudo DETSYS_IDS_TELEMETRY=disabled determinate-nixd upgrade
 
 else ifeq ($(HOST),nix)
 

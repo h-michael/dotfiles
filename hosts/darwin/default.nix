@@ -36,6 +36,30 @@
     };
   };
 
+  # Determinate Nix telemetry opt-out. The daemon does not see the shell
+  # environment, and SIP blocks `launchctl setenv` in the system domain, so
+  # write the variable into the daemon's plist. The Determinate installer
+  # owns that file; it is edited in place instead of being declared under
+  # launchd.daemons, because nix-darwin would delete it once undeclared.
+  # The daemon is not reloaded here, since that would interrupt running
+  # builds and the Home Manager switch that follows.
+  system.activationScripts.postActivation.text = ''
+    plist=/Library/LaunchDaemons/systems.determinate.nix-daemon.plist
+    key=EnvironmentVariables.DETSYS_IDS_TELEMETRY
+    if [[ -e "$plist" && "$(/usr/bin/plutil -extract "$key" raw -o - "$plist" 2>/dev/null)" != disabled ]]; then
+      echo "disabling Determinate Nix telemetry, effective after a reboot..." >&2
+      /usr/bin/plutil -extract EnvironmentVariables raw -o - "$plist" >/dev/null 2>&1 \
+        || /usr/bin/plutil -insert EnvironmentVariables -dictionary "$plist"
+      /usr/bin/plutil -replace "$key" -string disabled "$plist"
+    fi
+  '';
+
+  # Crash reports have their own switch, which also covers Nix run through
+  # sudo, where the variable is dropped.
+  environment.etc."determinate/config.json".text = builtins.toJSON {
+    telemetry.sentry.endpoint = null;
+  };
+
   # Enable Fish shell system-wide
   programs.fish.enable = true;
 
