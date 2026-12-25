@@ -2,7 +2,7 @@ function cargo-check-nowarn -d "Run cargo check with warnings suppressed via RUS
     set -l dir ''
     set -l args
 
-    if count $argv >0
+    if count $argv >/dev/null
         # If the first argument is a directory, treat it as the working directory
         if test -d $argv[1]
             set dir $argv[1]

@@ -22,7 +22,7 @@ function fgconf -d "Open conflicted files in editor interactively"
     end)
 
     # Select files with fzf
-    set -l selected (printf "%s\n" $formatted_list | fzf --multi --prompt="Select conflicted files to edit: " --preview="git diff --color=always {2}" --preview-window=right:60%)
+    set -l selected (printf "%s\n" $formatted_list | fzf --multi --prompt="Select conflicted files to edit: " --preview="git diff --color=always -- {3..}" --preview-window=right:60%)
 
     if test -z "$selected"
         return 0

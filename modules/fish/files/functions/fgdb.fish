@@ -3,10 +3,10 @@ function fgdb -d "git delete selected branch"
     or return
 
     set -l default_branch (git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | string replace 'refs/remotes/origin/' '')
-    set -l merged_branches (git branch --merged $default_branch 2>/dev/null | string trim | string replace -r '^\* ' '')
+    set -l merged_branches (git branch --format='%(refname:lstrip=2)' --merged $default_branch 2>/dev/null)
     set -l default_sha (git rev-parse $default_branch 2>/dev/null)
 
-    set -l branches (git branch | string trim | string replace -r '^\* ' '' | while read -l b
+    set -l branches (git for-each-ref --format='%(refname:lstrip=2)' refs/heads | while read -l b
         if test "$b" = "$default_branch"
             continue
         end
