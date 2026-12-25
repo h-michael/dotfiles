@@ -34,8 +34,8 @@ require("lazy").setup({
 		colorscheme = { "tokyonight-night" },
 	},
 	rocks = { enabled = false },
-	-- Only notify about updates. Run :Lazy update by hand and commit the
-	-- resulting lazy-lock.json, so every host runs the reviewed versions.
+	-- Only notify about updates; run :Lazy update by hand. lazy-lock.json is
+	-- not tracked in git, so each host pins its own versions.
 	checker = { enabled = true, notify = true },
 
 	change_detection = {

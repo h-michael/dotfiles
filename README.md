@@ -34,4 +34,4 @@ make nix-gc            # Garbage collect nix store (NixOS: KEEP=N keeps N genera
 make nix-gc OLDER=14d  # Remove system and user generations older than 14 days, then collect
 ```
 
-Neovim plugins are pinned by `modules/nvim/lazy-lock.json`. Update them with `:Lazy update` and commit the lockfile diff.
+Neovim plugins are pinned per host by `modules/nvim/lazy-lock.json`, which git ignores. Update them with `:Lazy update`.
