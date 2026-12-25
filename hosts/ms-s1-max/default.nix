@@ -13,8 +13,10 @@
     inputs.dotfiles-private.nixosModules."ms-s1-max"
   ];
 
-  # Use latest kernel for Strix Halo (gfx1151) VRAM fix
-  # Reference: https://github.com/ROCm/ROCm/issues/5444
+  # Newer than the default LTS kernel: 7.4 resets the MT7925 Bluetooth
+  # when its initialization times out (torvalds/linux b3078bb2ee12).
+  # The Strix Halo VRAM fix that first required a newer kernel is in
+  # 6.15 and later (https://github.com/ROCm/ROCm/issues/5444).
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   boot.loader.timeout = null;
