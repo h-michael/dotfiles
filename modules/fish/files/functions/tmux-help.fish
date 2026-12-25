@@ -12,11 +12,11 @@ function tmux-help --description "Show tmux keybindings and execute selected one
 
     if string match -qr '^\s+\S' -- "$selected"
         # Root table: "    M-y     ..." (starts with spaces)
-        set table "root"
+        set table root
         set key (string trim -l "$selected" | string split " " | head -1)
     else if string match -qr '^C-s\s' -- "$selected"
         # Prefix table: "C-s Tab     ..."
-        set table "prefix"
+        set table prefix
         # Extract second word (the key after C-s)
         set key (echo "$selected" | awk '{print $2}')
     else
@@ -47,12 +47,9 @@ function tmux-help --description "Show tmux keybindings and execute selected one
     end
 
     if test -n "$cmd"
-        # Create executable script
-        echo "#!/bin/sh" > /tmp/tmux-help-cmd.sh
-        echo "sleep 0.2" >> /tmp/tmux-help-cmd.sh
-        echo "tmux $cmd" >> /tmp/tmux-help-cmd.sh
-        chmod +x /tmp/tmux-help-cmd.sh
-        # Execute in background
-        tmux run-shell -b /tmp/tmux-help-cmd.sh
+        # Run in the background after a delay, so that the popup this function
+        # runs in is closed first. run-shell expands formats, so escape "#" to
+        # leave them to the command itself.
+        tmux run-shell -b "sleep 0.2; tmux "(string replace -a '#' '##' -- $cmd)
     end
 end
