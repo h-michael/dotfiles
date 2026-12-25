@@ -55,7 +55,6 @@
     file
     yazi # Terminal file manager with image preview
     zellij
-    # Not yet in the nixos-26.05 stable channel.
     pkgs.unstable.herdr
 
     # Development tools
