@@ -84,7 +84,6 @@
         self.overlays.unstable
         self.overlays.tmux-master
         self.overlays.custom-packages
-        self.overlays.openexr-fix
       ];
 
       mkNixosHost =
@@ -138,7 +137,6 @@
           };
         };
         tmux-master = import ./overlays/tmux-master.nix;
-        openexr-fix = import ./overlays/openexr-fix.nix;
         custom-packages = final: prev: {
           cica-font = final.callPackage ./pkgs/cica-font.nix { };
           mise = final.callPackage ./pkgs/mise.nix { };
