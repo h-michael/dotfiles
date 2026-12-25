@@ -165,24 +165,6 @@ in
         "before-sleep '${pkgs.swaylock}/bin/swaylock -f'"
       ]
     );
-
-    # Reverse tunnel: the Hermes VM's loopback 9222 is forwarded
-    # to this machine's Chrome CDP port (modules/chrome-cdp), only
-    # while that Chrome runs.
-    systemd.user.services.hermes-cdp-tunnel = {
-      Unit = {
-        Description = "Reverse tunnel for Hermes Chrome CDP";
-        BindsTo = [ "chrome-cdp.service" ];
-        After = [ "chrome-cdp.service" ];
-      };
-      Service = {
-        Type = "simple";
-        ExecStart = "${pkgs.openssh}/bin/ssh -N -T -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=%h/.ssh/known_hosts_hermes -i %h/.ssh/hermes_cdp_tunnel -R 127.0.0.1:9222:127.0.0.1:9222 cdp-tunnel@hermes-vm.ibis-grouper.ts.net";
-        Restart = "always";
-        RestartSec = 5;
-      };
-      Install.WantedBy = [ "chrome-cdp.service" ];
-    };
   };
 
   programs.nix-ld.enable = true;
