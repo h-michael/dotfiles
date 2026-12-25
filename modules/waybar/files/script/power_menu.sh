@@ -35,7 +35,7 @@ if [ -n "${NIRI_SOCKET:-}" ]; then
 else
     case "$choice" in
       "🔒 Lock")      hyprlock ;;
-      "🔙 Logout")    hyprctl dispatch exit ;;
+      "🔙 Logout")    hyprctl dispatch 'hl.dsp.exit()' ;;
       "🛌 Sleep")     systemctl suspend ;;
       "🌙 Hibernate") systemctl hibernate ;;
       "⏻ Shutdown")   systemctl poweroff ;;

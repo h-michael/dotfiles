@@ -145,7 +145,12 @@ async function focusBrowser(desktop: string): Promise<void> {
     }
   } else {
     const cmd = new Deno.Command("hyprctl", {
-      args: ["dispatch", "focuswindow", `class:^(?i).*${targetBrowser}.*$`],
+      args: [
+        "dispatch",
+        `hl.dsp.focus({ window = ${
+          JSON.stringify(`class:^(?i).*${targetBrowser}.*$`)
+        } })`,
+      ],
       stdout: "null",
       stderr: "null",
     });

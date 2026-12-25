@@ -16,22 +16,22 @@ selected=$(printf '%s\n' "${actions[@]}" | rofi -dmenu -p "Window Actions" -them
 # Execute selected action
 case "$selected" in
     "Center window")
-        hyprctl dispatch centerwindow
+        hyprctl dispatch 'hl.dsp.window.center()'
         ;;
     "Pin window (all workspaces)")
-        hyprctl dispatch pin
+        hyprctl dispatch 'hl.dsp.window.pin()'
         ;;
     "Toggle floating")
-        hyprctl dispatch togglefloating
+        hyprctl dispatch 'hl.dsp.window.float()'
         ;;
     "Toggle fullscreen")
-        hyprctl dispatch fullscreen
+        hyprctl dispatch 'hl.dsp.window.fullscreen()'
         ;;
     "Close window")
         # Show confirmation dialog
         choice=$(echo -e "Yes\nNo" | rofi -dmenu -p "Close this window?" -theme-str 'window {width: 300px;}')
         if [ "$choice" = "Yes" ]; then
-            hyprctl dispatch killactive
+            hyprctl dispatch 'hl.dsp.window.close()'
         fi
         ;;
 esac

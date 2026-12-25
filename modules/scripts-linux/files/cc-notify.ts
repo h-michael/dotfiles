@@ -152,8 +152,7 @@ async function focusTerminal(terminalClass: string): Promise<void> {
     await runCommand([
       "hyprctl",
       "dispatch",
-      "focuswindow",
-      `class:${terminalClass}`,
+      `hl.dsp.focus({ window = ${JSON.stringify(`class:${terminalClass}`)} })`,
     ]);
   }
 }
