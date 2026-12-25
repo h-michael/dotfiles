@@ -1,5 +1,6 @@
 .PHONY: switch build test update pkg-update clean nix-gc help setup news diff \
-	brew-update brew-outdated brew-info brew-upgrade brew-check
+	brew-update brew-outdated brew-info brew-upgrade brew-check \
+	determinate-check determinate-upgrade
 
 # Host auto-detection
 UNAME_S := $(shell uname -s)
@@ -41,6 +42,10 @@ ifeq ($(HOST),darwin)
 	@echo "  make brew-outdated  - brew outdated --cask --verbose"
 	@echo "  make brew-info CASK=<name>    - brew info --cask <name>"
 	@echo "  make brew-upgrade CASK=<name> - brew upgrade --cask <name>"
+	@echo ""
+	@echo "Determinate Nix:"
+	@echo "  make determinate-check   - Show the installed and latest versions"
+	@echo "  make determinate-upgrade - Upgrade to the latest stable version"
 endif
 
 # Main targets with inlined platform logic
@@ -89,6 +94,13 @@ brew-info:
 brew-upgrade:
 	@test -n "$(CASK)" || { echo "Usage: make brew-upgrade CASK=<name>"; exit 1; }
 	brew upgrade --cask $(CASK)
+
+# Determinate Nix
+determinate-check:
+	determinate-nixd version
+
+determinate-upgrade:
+	sudo determinate-nixd upgrade
 
 else ifeq ($(HOST),nix)
 
