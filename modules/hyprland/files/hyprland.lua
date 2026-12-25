@@ -7,14 +7,6 @@ local config_dir = os.getenv("HOME") .. "/.config/hypr"
 -- Environment variables (counterpart of the former `env` file)
 dofile(config_dir .. "/env.lua")
 
--- Host-specific overrides, if present (counterpart of the former *.local.conf glob)
-local local_cfg = config_dir .. "/hyprland.local.lua"
-local f = io.open(local_cfg, "r")
-if f then
-	f:close()
-	dofile(local_cfg)
-end
-
 ----------------
 --- MONITORS ---
 ----------------
@@ -467,3 +459,12 @@ hl.window_rule({
 	},
 	no_focus = true,
 })
+
+-- Host-specific overrides, if present (counterpart of the former *.local.conf glob).
+-- Loaded last so that they win over the shared settings above.
+local local_cfg = config_dir .. "/hyprland.local.lua"
+local f = io.open(local_cfg, "r")
+if f then
+	f:close()
+	dofile(local_cfg)
+end
