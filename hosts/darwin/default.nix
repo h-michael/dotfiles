@@ -150,7 +150,8 @@
     };
   };
 
-  # Add fish to /etc/shells and set as default login shell
+  # Allow fish as a login shell. nix-darwin does not change the shell of an
+  # account it did not create, so select it once with chsh.
   environment.shells = [ pkgs.fish ];
 
   # All packages managed by home-manager (via useUserPackages = true)
@@ -169,17 +170,7 @@
   users.users.${username} = {
     name = username;
     home = "/Users/${username}";
-    shell = pkgs.fish;
   };
-
-  # Mirror the blocklist nixpkgs applies only in the NixOS module; remove
-  # once nix-darwin/nix-darwin#1877 lands and the darwin input is bumped.
-  # https://github.com/NixOS/nixpkgs/issues/576485
-  # The emSign roots were dropped here because NSS 3.131 removed them from
-  # the store, and cacert fails when a blocklisted name is missing.
-  security.pki.caCertificateBlacklist = [
-    "Comodo AAA Services root"
-  ];
 
   # Raise default open file descriptor limit (macOS default is 256, too low for Nix)
   launchd.daemons.limit-maxfiles = {

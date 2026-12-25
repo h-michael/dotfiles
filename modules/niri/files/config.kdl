@@ -41,9 +41,6 @@ input {
 // env vars are propagated before starting the session target
 spawn-at-startup "sh" "-c" "dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP NIRI_SOCKET && systemctl --user start niri-session.target"
 
-// XWayland support via xwayland-satellite
-spawn-at-startup "xwayland-satellite"
-
 // Input method (no systemd user service for fcitx5; each compositor starts it)
 spawn-at-startup "fcitx5"
 

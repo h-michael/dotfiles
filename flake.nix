@@ -82,50 +82,11 @@
       # silently misses one.
       sharedOverlays = [
         self.overlays.unstable
-        self.overlays.uhk-agent-fix
         self.overlays.tmux-master
         self.overlays.custom-packages
-        self.overlays.vscode-langservers-fix
         self.overlays.openexr-fix
       ];
 
-      # Unstable packages for NixOS services
-      nixosUnstablePkgs = import nixpkgs-unstable {
-        system = "x86_64-linux";
-        config = {
-          allowUnfree = true;
-        };
-        overlays = [
-          (final: prev: {
-            python3Packages = prev.python3Packages.overrideScope (
-              pyFinal: pyPrev: {
-                # Open WebUI 0.12.3 requires MCP 1.x; MCP 2.x removed
-                # streamablehttp_client and prevents the service from starting.
-                mcp =
-                  (prev.lib.callPackageWith (
-                    pyPrev
-                    // {
-                      inherit (prev) fetchFromGitHub lib stdenv;
-                    }
-                  ) "${nixpkgs}/pkgs/development/python-modules/mcp" { }).overridePythonAttrs
-                    (_: {
-                      # MCP 1.x tests are incompatible with pytest 9.x.
-                      doCheck = false;
-                    });
-
-                # PostHog's MCP integration test expects the pre-2.x API.
-                # ChromaDB only needs its runtime package for Open WebUI.
-                posthog = pyPrev.posthog.overridePythonAttrs (old: {
-                  doCheck = false;
-                  meta = old.meta // {
-                    broken = false;
-                  };
-                });
-              }
-            );
-          })
-        ];
-      };
       mkNixosHost =
         hostPath:
         nixpkgs.lib.nixosSystem {
@@ -176,9 +137,7 @@
             inherit (final) config;
           };
         };
-        uhk-agent-fix = import ./overlays/uhk-agent-fix.nix;
         tmux-master = import ./overlays/tmux-master.nix;
-        vscode-langservers-fix = import ./overlays/vscode-langservers-fix.nix;
         openexr-fix = import ./overlays/openexr-fix.nix;
         custom-packages = final: prev: {
           cica-font = final.callPackage ./pkgs/cica-font.nix { };
