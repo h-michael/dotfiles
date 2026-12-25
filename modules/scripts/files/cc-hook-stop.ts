@@ -85,12 +85,15 @@ async function main(): Promise<void> {
     process.exit(0);
   }
 
-  const cwd = input.cwd || process.cwd();
+  // input.cwd follows Claude's `cd`, so it can name a scratch directory instead
+  // of the project the session was started in. Codex does not set the variable.
+  const projectDir =
+    process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
   const transcriptPath = input.transcript_path || "";
-  const project = cwd.split("/").pop() || "unknown";
+  const project = projectDir.split("/").pop() || "unknown";
 
   // Gather context
-  const ref = await getRef(cwd);
+  const ref = await getRef(projectDir);
   const lastTool = await getLastTool(transcriptPath);
 
   // Build message

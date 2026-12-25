@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // Claude Code Notification hook - Generate enhanced message with project context
-// Output: JSON { subtitle: string, message: string }
+// Output: JSON { title, subtitle, message, sound } (all strings)
 
 import { execFile } from "node:child_process";
 import { text } from "node:stream/consumers";
@@ -23,6 +23,7 @@ interface Output {
   title: string;
   subtitle: string;
   message: string;
+  sound: string;
 }
 
 async function getRef(cwd: string): Promise<string | null> {
@@ -68,14 +69,17 @@ async function main(): Promise<void> {
     process.exit(1);
   }
 
-  const cwd = input.cwd || process.cwd();
+  // input.cwd follows Claude's `cd`, so it can name a scratch directory instead
+  // of the project the session was started in.
+  const projectDir =
+    process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd();
   const originalMessage = input.message || "";
   const title = input.title || "";
   const notificationType = input.notification_type || "";
-  const project = cwd.split("/").pop() || "unknown";
+  const project = projectDir.split("/").pop() || "unknown";
 
   // Gather context
-  const ref = await getRef(cwd);
+  const ref = await getRef(projectDir);
 
   // Build project identifier (use parentheses like Stop hook)
   let projectId = project;
@@ -91,6 +95,9 @@ async function main(): Promise<void> {
     title: "Claude Code Notification",
     subtitle,
     message,
+    // Differs from cc-notify's default on macOS so that waiting for input does
+    // not sound like the Stop notification. Sound names are per platform.
+    sound: process.platform === "darwin" ? "Ping" : "message",
   };
 
   console.log(JSON.stringify(output));
