@@ -79,6 +79,12 @@
     pinact
     ast-grep
     stylua
+    biome
+    prettier
+    black
+    isort
+    (lib.lowPrio gotools) # goimports; its bin/bundle clashes with ruby's
+    clang-tools # clang-format
     dprint
     nixfmt
     nvd # Nix package version diff
