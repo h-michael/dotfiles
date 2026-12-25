@@ -166,36 +166,14 @@ in
       ]
     );
 
-    # Chrome instance driven by the Hermes agent over CDP, with a
-    # dedicated profile directory. The debugging port stays on
-    # loopback; the VM reaches it through the tunnel below.
-    systemd.user.services.chrome-cdp = {
-      Unit = {
-        Description = "Chrome with CDP on loopback";
-        PartOf = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
-        ConditionEnvironment = "WAYLAND_DISPLAY";
-      };
-      Service = {
-        Type = "simple";
-        ExecStart = "${pkgs.google-chrome}/bin/google-chrome --remote-debugging-port=9222 --user-data-dir=%h/.local/share/chrome-cdp --remote-allow-origins=* --no-first-run --no-default-browser-check";
-        Restart = "on-failure";
-        RestartSec = 5;
-        Slice = "session.slice";
-      };
-      Install.WantedBy = [
-        "hyprland-session.target"
-        "niri-session.target"
-      ];
-    };
-
     # Reverse tunnel: the Hermes VM's loopback 9222 is forwarded
-    # to this machine's Chrome CDP port.
+    # to this machine's Chrome CDP port (modules/chrome-cdp), only
+    # while that Chrome runs.
     systemd.user.services.hermes-cdp-tunnel = {
       Unit = {
         Description = "Reverse tunnel for Hermes Chrome CDP";
-        After = [ "network-online.target" ];
-        Wants = [ "network-online.target" ];
+        BindsTo = [ "chrome-cdp.service" ];
+        After = [ "chrome-cdp.service" ];
       };
       Service = {
         Type = "simple";
@@ -203,7 +181,7 @@ in
         Restart = "always";
         RestartSec = 5;
       };
-      Install.WantedBy = [ "default.target" ];
+      Install.WantedBy = [ "chrome-cdp.service" ];
     };
   };
 

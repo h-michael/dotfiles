@@ -35,30 +35,6 @@
         powerProfile = "balanced";
       };
     };
-
-    # Chrome instance driven by the Hermes agent over CDP, with
-    # a dedicated profile directory. The debugging port stays on
-    # loopback; the VM reaches it through the hermes-cdp-proxy
-    # relay on the tap address.
-    systemd.user.services.chrome-cdp = {
-      Unit = {
-        Description = "Chrome with CDP on loopback";
-        PartOf = [ "graphical-session.target" ];
-        After = [ "graphical-session.target" ];
-        ConditionEnvironment = "WAYLAND_DISPLAY";
-      };
-      Service = {
-        Type = "simple";
-        ExecStart = "${pkgs.google-chrome}/bin/google-chrome --remote-debugging-port=9222 --user-data-dir=%h/.local/share/chrome-cdp --remote-allow-origins=* --no-first-run --no-default-browser-check";
-        Restart = "on-failure";
-        RestartSec = 5;
-        Slice = "session.slice";
-      };
-      Install.WantedBy = [
-        "hyprland-session.target"
-        "niri-session.target"
-      ];
-    };
   };
 
   # Let the desktop session own idle behavior instead of logind suspending it.

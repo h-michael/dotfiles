@@ -26,6 +26,7 @@
     ../modules/scripts-linux
     ../modules/vscode
     ../modules/satty
+    ../modules/chrome-cdp
   ];
 
   programs.mise.globalConfig.tools = {
