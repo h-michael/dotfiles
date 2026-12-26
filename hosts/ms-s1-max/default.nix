@@ -13,6 +13,13 @@
     inputs.dotfiles-private.nixosModules."ms-s1-max"
   ];
 
+  nix.settings = {
+    extra-substituters = [ "https://gufo.cachix.org" ];
+    extra-trusted-public-keys = [
+      "gufo.cachix.org-1:rfZe3n4lHINgyoACKzs5EthIZmBNvEyCCtufUpth0PE="
+    ];
+  };
+
   # Newer than the default LTS kernel: 7.4 resets the MT7925 Bluetooth
   # when its initialization times out (torvalds/linux b3078bb2ee12).
   # The Strix Halo VRAM fix that first required a newer kernel is in
