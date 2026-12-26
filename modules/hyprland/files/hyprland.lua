@@ -187,7 +187,7 @@ hl.device({
 --- KEYBINDINGS ---
 -------------------
 
--- Sets "Super_L" as the main modifier. But Super_L and Alt_L are switched with xremap.
+-- Sets "Super_L" as the main modifier. xremap remaps Alt_L to Super_L (one-way).
 local mod = "SUPER"
 
 -- Keybinds with descriptions - use 'hyprctl binds' to list all
@@ -202,7 +202,11 @@ hl.bind(
 	hl.dsp.exec_cmd("~/.config/hypr/script/close-window-confirm.sh"),
 	{ description = "Close window (with confirm)" }
 )
-hl.bind(mod .. " + M", hl.dsp.exit(), { description = "Exit Hyprland" })
+hl.bind(
+	mod .. " + M",
+	hl.dsp.exec_cmd("~/.config/hypr/script/exit-hyprland-confirm.sh"),
+	{ description = "Exit Hyprland (with confirm)" }
+)
 hl.bind(
 	mod .. " + SHIFT + Return",
 	hl.dsp.window.fullscreen({ mode = "fullscreen" }),
