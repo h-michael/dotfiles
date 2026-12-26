@@ -2,9 +2,10 @@ modmap:
   - name: CapsLock to Ctrl_L
     remap:
       CapsLock: Ctrl_L
-  - name: Alt_L to Super_L
+  - name: Swap Alt_L and Super_L
     remap:
       Alt_L: Super_L
+      Super_L: Alt_L
   # Funnel each keyboard's "right modifier" key (right Cmd on Magic Keyboard,
   # right Alt elsewhere) into the unused F19 scratch key, so the keymap
   # section can fire IME hotkeys on it. xremap's keymap cannot use bare

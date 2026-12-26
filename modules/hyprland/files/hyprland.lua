@@ -187,7 +187,7 @@ hl.device({
 --- KEYBINDINGS ---
 -------------------
 
--- Sets "Super_L" as the main modifier. xremap remaps Alt_L to Super_L (one-way).
+-- Sets "Super_L" as the main modifier. xremap swaps Alt_L and Super_L.
 local mod = "SUPER"
 
 -- Keybinds with descriptions - use 'hyprctl binds' to list all
