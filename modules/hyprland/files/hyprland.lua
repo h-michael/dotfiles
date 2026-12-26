@@ -209,8 +209,8 @@ hl.bind(
 )
 hl.bind(
 	mod .. " + SHIFT + Return",
-	hl.dsp.window.fullscreen({ mode = "fullscreen" }),
-	{ description = "Toggle fullscreen" }
+	hl.dsp.window.fullscreen({ mode = "maximized" }),
+	{ description = "Toggle maximize" }
 )
 hl.bind(
 	mod .. " + W",
