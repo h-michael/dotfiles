@@ -77,7 +77,12 @@
 
     # Browsers & media
     firefox
-    google-chrome
+    (google-chrome.override {
+      commandLineArgs = [
+        "--ozone-platform=wayland"
+        "--enable-wayland-ime"
+      ];
+    })
     vlc
     obs-studio
 
