@@ -58,16 +58,16 @@ prefix = "ctrl+s"
 new_tab = ["prefix+c", "prefix+n"]
 next_tab = "prefix+ctrl+l"
 previous_tab = "prefix+ctrl+h"
-move_tab_previous = "prefix+shift+left"
-move_tab_next = "prefix+shift+right"
+move_tab_previous = "prefix+shift+h"
+move_tab_next = "prefix+shift+l"
 
 split_vertical = "prefix+|"
 split_horizontal = "prefix+minus"
 
-resize_pane_left = "prefix+shift+h"
-resize_pane_down = "prefix+shift+j"
-resize_pane_up = "prefix+shift+k"
-resize_pane_right = "prefix+shift+l"
+resize_pane_left = "prefix+shift+left"
+resize_pane_down = "prefix+shift+down"
+resize_pane_up = "prefix+shift+up"
+resize_pane_right = "prefix+shift+right"
 resize_mode = "prefix+shift+r"
 reload_config = "prefix+r"
 
