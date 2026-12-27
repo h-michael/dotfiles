@@ -15,6 +15,7 @@
       tools = {
         # Runtime versions (keep for project-specific version management)
         node = "26.15.1";
+        pnpm = "latest";
         zig = "latest";
 
         # LLM Tools (npm packages, keep in mise)
