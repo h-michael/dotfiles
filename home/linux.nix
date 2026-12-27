@@ -31,7 +31,6 @@
 
   programs.mise.globalConfig.tools = {
     "npm:@earendil-works/pi-coding-agent" = "latest";
-    "aqua:arduino/arduino-language-server" = "latest";
   };
 
   # Linux-specific packages
@@ -54,6 +53,7 @@
     watchman # File watching service
 
     # Language Servers
+    arduino-language-server
     omnisharp-roslyn # C# (Unity)
 
     # Container tools

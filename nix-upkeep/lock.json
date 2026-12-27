@@ -101,6 +101,139 @@
         "signedCommit": false,
         "checkedAt": "2026-12-27T11:39:22.99577511Z"
       }
+    },
+    "cargo-nextest": {
+      "version": "0.9.154",
+      "tag": "cargo-nextest-0.9.154",
+      "rev": "9849ad24192005e6bea8180681ceb80686fcd5ee",
+      "repo": "nextest-rs/nextest",
+      "assets": {
+        "x86_64-linux": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-IOiBHM615IqtrsY1tfhCmTPTWKtwGJHy7rsxqOHAgKE="
+        },
+        "aarch64-linux": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-aarch64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-F1z6J2waXxPibqRf91/tfpfiKzjQa80d0GRdnEIMY1g="
+        },
+        "aarch64-darwin": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz",
+          "hash": "sha256-BBhmTmbeKOE9niz4w+DblHsvWcbVEzxZNTiu9OI/TKg="
+        },
+        "x86_64-darwin": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz",
+          "hash": "sha256-BBhmTmbeKOE9niz4w+DblHsvWcbVEzxZNTiu9OI/TKg="
+        }
+      },
+      "meta": {
+        "sourceType": "github-release",
+        "publishedAt": "2026-12-14T22:26:55Z",
+        "immutable": true,
+        "signedCommit": false,
+        "checkedAt": "2026-12-27T12:16:51.30432078Z",
+        "assetSizes": {
+          "x86_64-linux": 10001206,
+          "aarch64-linux": 9294508,
+          "aarch64-darwin": 17254763,
+          "x86_64-darwin": 17254763
+        }
+      }
+    },
+    "arduino-language-server": {
+      "version": "0.7.7",
+      "tag": "0.7.7",
+      "rev": "9945da32e7fa19145453c95237c42ea7fdb5a40a",
+      "repo": "arduino/arduino-language-server",
+      "assets": {
+        "x86_64-linux": {
+          "url": "https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_64bit.tar.gz",
+          "hash": "sha256-qVhpZflR/+jSw2b7Agah+mcr7F87OPKjiD/POrraai4="
+        },
+        "aarch64-linux": {
+          "url": "https://github.com/arduino/arduino-language-server/releases/download/0.7.7/arduino-language-server_0.7.7_Linux_ARM64.tar.gz",
+          "hash": "sha256-jaCuS5Tv2iShfTw8JxrgBMtZD23mNJgb/kjk9QatYNU="
+        }
+      },
+      "meta": {
+        "sourceType": "github-release",
+        "publishedAt": "2025-03-19T10:26:22Z",
+        "immutable": false,
+        "signedCommit": true,
+        "checkedAt": "2026-12-27T12:17:38.891167405Z",
+        "assetSizes": {
+          "x86_64-linux": 10518840,
+          "aarch64-linux": 9815483
+        }
+      }
+    },
+    "argo-rollouts": {
+      "version": "1.11.0",
+      "tag": "v1.11.0",
+      "rev": "4087e5cf7861c002e65dbb9052658a0f9fde46a7",
+      "repo": "argoproj/argo-rollouts",
+      "assets": {
+        "aarch64-darwin": {
+          "url": "https://github.com/argoproj/argo-rollouts/releases/download/v1.11.0/kubectl-argo-rollouts-darwin-arm64",
+          "hash": "sha256-IjaTbJ6g/SE365BMl61nVoFbJbb2wTJEk1/QQXn4bfY="
+        },
+        "x86_64-darwin": {
+          "url": "https://github.com/argoproj/argo-rollouts/releases/download/v1.11.0/kubectl-argo-rollouts-darwin-amd64",
+          "hash": "sha256-s65rIOhUx0xPKMNvUMdJZB4c+CUacvtkNWWwHfIXD00="
+        },
+        "x86_64-linux": {
+          "url": "https://github.com/argoproj/argo-rollouts/releases/download/v1.11.0/kubectl-argo-rollouts-linux-amd64",
+          "hash": "sha256-kt8InVU8EDhCRxISkotPBBYZ8Obvvobr3z9TKYtvQcY="
+        }
+      },
+      "meta": {
+        "sourceType": "github-release",
+        "publishedAt": "2026-12-09T11:55:26Z",
+        "immutable": false,
+        "signedCommit": true,
+        "checkedAt": "2026-12-27T12:18:37.618592744Z",
+        "assetSizes": {
+          "aarch64-darwin": 143904498,
+          "x86_64-darwin": 149512384,
+          "x86_64-linux": 145171878
+        }
+      }
+    },
+    "tombi": {
+      "version": "1.12.8",
+      "tag": "v1.12.8",
+      "rev": "22617d51e1c99bfcb5ad6f716d3954f0486d7079",
+      "repo": "tombi-toml/tombi",
+      "assets": {
+        "x86_64-linux": {
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-1EVDZEmTVncCNI+wAUM55ME09IsgOr1BmJO7PDStuQI="
+        },
+        "aarch64-linux": {
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-D/GgykDg+Kv87F9UivktVpIQCIM494b5CrGTCUnSiwU="
+        },
+        "aarch64-darwin": {
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-apple-darwin.tar.gz",
+          "hash": "sha256-dX+VXkJ+CFl7JppnZlS+qDXQnnf2aok36+mLqqLupHQ="
+        },
+        "x86_64-darwin": {
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-apple-darwin.tar.gz",
+          "hash": "sha256-0MvPORDpFZbjJVbWD/N0TSB+pVdHnycNvjCSNLAU+lo="
+        }
+      },
+      "meta": {
+        "sourceType": "github-release",
+        "publishedAt": "2026-12-26T12:46:43Z",
+        "immutable": false,
+        "signedCommit": true,
+        "checkedAt": "2026-12-27T12:19:39.276008117Z",
+        "assetSizes": {
+          "x86_64-linux": 9472823,
+          "aarch64-linux": 8734722,
+          "aarch64-darwin": 8509968,
+          "x86_64-darwin": 9077812
+        }
+      }
     }
   }
 }

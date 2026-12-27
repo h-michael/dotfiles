@@ -112,3 +112,119 @@ url_template = "https://github.com/{repo}/archive/{rev}.tar.gz"
 [packages.deepseek-harness.assets.pnpmDeps]
 fetcher = "fixed-output"
 passthru = "pnpmDeps"
+
+[packages.cargo-nextest]
+build_targets = ["cargo-nextest"]
+fetcher = "fetchurl"
+url_template = "https://github.com/{repo}/releases/download/{tag}/cargo-nextest-{version}-{name}.tar.gz"
+
+[packages.cargo-nextest.source]
+type = "github-release"
+repo = "nextest-rs/nextest"
+tag_prefix = "cargo-nextest-"
+tag_pattern = "^cargo-nextest-[0-9]+\\.[0-9]+\\.[0-9]+$"
+
+[packages.cargo-nextest.assets.x86_64-linux]
+name = "x86_64-unknown-linux-musl"
+
+[packages.cargo-nextest.assets.aarch64-linux]
+name = "aarch64-unknown-linux-musl"
+
+[packages.cargo-nextest.assets.aarch64-darwin]
+name = "universal-apple-darwin"
+
+[packages.cargo-nextest.assets.x86_64-darwin]
+name = "universal-apple-darwin"
+
+[packages.cargo-nextest.nix]
+preset = "binary"
+description = "Next-generation test runner for Rust"
+homepage = "https://nexte.st"
+license = ["asl20", "mit"]
+main_program = "cargo-nextest"
+source_root = "."
+bins = ["cargo-nextest"]
+
+[packages.arduino-language-server]
+build_targets = ["arduino-language-server"]
+fetcher = "fetchurl"
+url_template = "https://github.com/{repo}/releases/download/{tag}/arduino-language-server_{version}_{name}.tar.gz"
+checksum_url = "https://github.com/{repo}/releases/download/{tag}/{version}-checksums.txt"
+
+[packages.arduino-language-server.source]
+type = "github-release"
+repo = "arduino/arduino-language-server"
+
+[packages.arduino-language-server.assets.x86_64-linux]
+name = "Linux_64bit"
+
+[packages.arduino-language-server.assets.aarch64-linux]
+name = "Linux_ARM64"
+
+[packages.arduino-language-server.nix]
+preset = "binary"
+description = "An Arduino Language Server based on Clangd"
+homepage = "https://github.com/arduino/arduino-language-server"
+license = "agpl3Only"
+main_program = "arduino-language-server"
+source_root = "."
+bins = ["arduino-language-server"]
+
+[packages.argo-rollouts]
+build_targets = ["argo-rollouts"]
+fetcher = "fetchurl"
+url_template = "https://github.com/{repo}/releases/download/{tag}/kubectl-argo-rollouts-{name}"
+checksum_url = "https://github.com/{repo}/releases/download/{tag}/argo-rollouts-checksums.txt"
+
+[packages.argo-rollouts.source]
+type = "github-release"
+repo = "argoproj/argo-rollouts"
+tag_prefix = "v"
+
+[packages.argo-rollouts.assets.aarch64-darwin]
+name = "darwin-arm64"
+
+[packages.argo-rollouts.assets.x86_64-darwin]
+name = "darwin-amd64"
+
+[packages.argo-rollouts.assets.x86_64-linux]
+name = "linux-amd64"
+
+[packages.argo-rollouts.nix]
+preset = "binary"
+description = "Progressive delivery for Kubernetes (kubectl plugin)"
+homepage = "https://argoproj.github.io/rollouts/"
+license = "asl20"
+main_program = "kubectl-argo-rollouts"
+dont_unpack = true
+bins = ["kubectl-argo-rollouts"]
+
+[packages.tombi]
+build_targets = ["tombi"]
+fetcher = "fetchurl"
+url_template = "https://github.com/{repo}/releases/download/{tag}/tombi-cli-{version}-{name}.tar.gz"
+
+[packages.tombi.source]
+type = "github-release"
+repo = "tombi-toml/tombi"
+tag_prefix = "v"
+
+[packages.tombi.assets.x86_64-linux]
+name = "x86_64-unknown-linux-musl"
+
+[packages.tombi.assets.aarch64-linux]
+name = "aarch64-unknown-linux-musl"
+
+[packages.tombi.assets.aarch64-darwin]
+name = "aarch64-apple-darwin"
+
+[packages.tombi.assets.x86_64-darwin]
+name = "x86_64-apple-darwin"
+
+[packages.tombi.nix]
+preset = "binary"
+description = "TOML formatter, linter, and language server"
+homepage = "https://tombi-toml.github.io/tombi/"
+license = "mit"
+main_program = "tombi"
+bins = ["tombi"]

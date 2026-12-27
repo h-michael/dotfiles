@@ -17,19 +17,12 @@
         node = "26.15.1";
         zig = "latest";
 
-        # Tools not yet in Nix or need mise management
-        # Prebuilt binary; cargo:cargo-nextest would compile from source
-        "aqua:nextest-rs/nextest/cargo-nextest" = "latest";
-
         # LLM Tools (npm packages, keep in mise)
         # copilot-language-server moved to nixpkgs (see home/common.nix) —
         # mise's npm backend can't install it, see comment there.
         "npm:@zed-industries/claude-code-acp" = "latest";
         "npm:@openai/codex" = "latest";
         "npm:@github/copilot" = "latest";
-
-        # Language Servers not in nixpkgs or need special handling
-        "npm:tombi" = "latest";
       };
 
       settings = {

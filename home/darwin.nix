@@ -16,7 +16,6 @@
   ];
 
   programs.mise.globalConfig.tools = {
-    "aqua:argoproj/argo-rollouts" = "latest";
     "npm:@google/gemini-cli" = "latest";
   };
 
@@ -98,6 +97,7 @@
     readline
 
     # Container & Kubernetes
+    argo-rollouts
     kubernetes-helm
     k9s
     kind
