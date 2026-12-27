@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "packages": {
+    "mise": {
+      "version": "2026.12.18",
+      "tag": "v2026.12.18",
+      "repo": "jdx/mise",
+      "assets": {
+        "x86_64-linux": {
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-linux-x64-musl.tar.gz",
+          "hash": "sha256-+4XKGcl7OAxHj0Iq4Szc+i0+nqtHT3fWgPH7RZaajOI="
+        },
+        "aarch64-linux": {
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-linux-arm64-musl.tar.gz",
+          "hash": "sha256-HiZ+qV8fDpPPT2aAq1cQVhN5g+Rghq1+rZTC5PoZHBU="
+        },
+        "x86_64-darwin": {
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-macos-x64.tar.gz",
+          "hash": "sha256-i0JGb0+I0k1J1MbFB/kSMu1ZWupCAi1IHwQwGDzOs4I="
+        },
+        "aarch64-darwin": {
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-macos-arm64.tar.gz",
+          "hash": "sha256-8VDHoN1K4/5FUV/DQa+6e9eDmQ5xpyMj6A23vY5IHjM="
+        }
+      },
+      "meta": {
+        "sourceType": "github-release",
+        "checkedAt": "2026-12-26T19:27:25.401463333Z"
+      }
+    },
+    "cica-font": {
+      "version": "5.0.3",
+      "tag": "v5.0.3",
+      "repo": "miiton/Cica",
+      "assets": {
+        "src": {
+          "url": "https://github.com/miiton/Cica/releases/download/v5.0.3/Cica_v5.0.3.zip",
+          "hash": "sha256-BtDnfWCfD9NE8tcWSmk8ciiInsspNPTPmAdGzpg62SM="
+        }
+      },
+      "meta": {
+        "sourceType": "github-release",
+        "checkedAt": "2026-12-26T19:27:25.401463333Z"
+      }
+    },
+    "llama-cpp": {
+      "version": "13534",
+      "tag": "b13534",
+      "rev": "f81a5a79b057ddc4f09ca02718eaa037b16dc07b",
+      "repo": "ggml-org/llama.cpp",
+      "assets": {
+        "src": {
+          "url": "https://github.com/ggml-org/llama.cpp/archive/f81a5a79b057ddc4f09ca02718eaa037b16dc07b.tar.gz",
+          "hash": "sha256-Wuoc4WJWdQOSC/GL4Dv2cUJX+DYv2jwcP9EOyygWlns="
+        }
+      },
+      "meta": {
+        "sourceType": "github-release",
+        "checkedAt": "2026-12-26T19:27:25.401463333Z"
+      }
+    },
+    "loom": {
+      "version": "0-unstable-2026-12-20",
+      "rev": "8a0e20004744486e535b469c041a245f8591be42",
+      "repo": "ROCm/hrx-system",
+      "assets": {
+        "src": {
+          "url": "https://github.com/ROCm/hrx-system/archive/8a0e20004744486e535b469c041a245f8591be42.tar.gz",
+          "hash": "sha256-ELOFeUIt52cIOLqVWVw4mVCG4byqYHCC4IjGejVfNlc="
+        },
+        "deps": {
+          "hash": "sha256-GOUMx81BvlVjpqlqPQgfNC7sEsl3rNmiMJIM2V5NLUE="
+        },
+        "pnpmDeps": {
+          "hash": "sha256-yMbgVbBUiB7XTgebPcAO0eZzzZsz8JG1/+G9hUI7qX4="
+        }
+      },
+      "meta": {
+        "sourceType": "github-branch",
+        "checkedAt": "2026-12-26T19:27:25.401463333Z"
+      }
+    }
+  }
+}

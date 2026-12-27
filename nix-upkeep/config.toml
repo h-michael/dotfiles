@@ -1,0 +1,95 @@
+#:schema ./schema.json
+schema_version = 1
+
+[defaults]
+verify_mode = "flake"
+flake = "."
+exclude_from_all = false
+
+[defaults.policy]
+allowed_hosts = [
+  "github.com",
+  "release-assets.githubusercontent.com",
+  "objects.githubusercontent.com",
+  "codeload.github.com",
+]
+
+[paths]
+nix = "../pkgs/sources.nix"
+
+[packages.mise]
+fetcher = "fetchurl"
+url_template = "https://github.com/{repo}/releases/download/{tag}/mise-v{version}-{name}.tar.gz"
+
+[packages.mise.source]
+type = "github-release"
+repo = "jdx/mise"
+tag_prefix = "v"
+
+[packages.mise.policy]
+
+[packages.mise.assets.x86_64-linux]
+name = "linux-x64-musl"
+
+[packages.mise.assets.aarch64-linux]
+name = "linux-arm64-musl"
+
+[packages.mise.assets.x86_64-darwin]
+name = "macos-x64"
+
+[packages.mise.assets.aarch64-darwin]
+name = "macos-arm64"
+
+[packages.cica-font]
+fetcher = "fetchzip"
+url_template = "https://github.com/{repo}/releases/download/{tag}/Cica_v{version}.zip"
+
+[packages.cica-font.source]
+type = "github-release"
+repo = "miiton/Cica"
+tag_prefix = "v"
+
+[packages.cica-font.policy]
+
+[packages.cica-font.assets.src]
+
+[packages.llama-cpp]
+build_targets = ["llama-cpp-vulkan", "llama-cpp-rocm"]
+exclude_from_all = true
+
+[packages.llama-cpp.source]
+type = "github-release"
+repo = "ggml-org/llama.cpp"
+tag_prefix = "b"
+tag_pattern = "^b[0-9]+$"
+
+[packages.llama-cpp.policy]
+include_prereleases = true
+
+[packages.llama-cpp.assets.src]
+fetcher = "fetchzip"
+url_template = "https://github.com/{repo}/archive/{rev}.tar.gz"
+
+[packages.loom]
+build_targets = ["loom"]
+exclude_from_all = true
+
+[packages.loom.source]
+type = "github-branch"
+repo = "ROCm/hrx-system"
+branch = "main"
+required_workflows = ["cmake_postsubmit.yml"]
+
+[packages.loom.policy]
+
+[packages.loom.assets.src]
+fetcher = "fetchzip"
+url_template = "https://github.com/{repo}/archive/{rev}.tar.gz"
+
+[packages.loom.assets.deps]
+fetcher = "fixed-output"
+passthru = "deps"
+
+[packages.loom.assets.pnpmDeps]
+fetcher = "fixed-output"
+passthru = "pnpmDeps"

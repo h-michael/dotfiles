@@ -5,9 +5,9 @@
 # no HIP library is installed.
 #
 # The revision is a main commit whose cmake_postsubmit workflow passed.
-# scripts/update-pkg.sh advances the pin to the newest commit with that
-# property, refreshes the source, deps and pnpmDeps hashes, and keeps
-# the update only when this package still builds.
+# nix-upkeep advances the pin to the newest commit with that property,
+# refreshes the source, deps and pnpmDeps hashes, and keeps the update
+# only when this package still builds.
 {
   lib,
   fetchFromGitHub,
@@ -29,10 +29,9 @@
 }:
 
 let
-  # Version, revision and hashes live in ./sources.json, the single
-  # source shared with the other custom packages and
-  # scripts/update-pkg.sh.
-  sources = (lib.importJSON ./sources.json).loom;
+  # Version, revision and hashes live in ../nix-upkeep/lock.json, managed
+  # by nix-upkeep via ../nix-upkeep/config.toml.
+  sources = (lib.importJSON ../nix-upkeep/lock.json).packages.loom;
   inherit (sources) version;
   revision = sources.rev;
   ownerRepo = lib.splitString "/" sources.repo;

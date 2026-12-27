@@ -192,7 +192,7 @@
       # Formatter for `nix fmt`
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
-      # Custom packages on their own, so scripts/update-pkg.sh can
+      # Custom packages on their own, so nix-upkeep can
       # build-verify a single package with `nix build .#<pkg>`.
       packages = forAllSystems (
         system:

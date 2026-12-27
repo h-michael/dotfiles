@@ -1,0 +1,1025 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Config",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "format": "uint32",
+      "minimum": 0,
+      "default": 1
+    },
+    "defaults": {
+      "$ref": "#/$defs/DefaultsConfig",
+      "default": {
+        "verify_mode": "flake",
+        "flake": ".",
+        "exclude_from_all": false,
+        "fetcher": null,
+        "url_template": null,
+        "policy": {
+          "require_immutable": null,
+          "min_release_age": null,
+          "require_signed_commits": null,
+          "include_prereleases": null,
+          "version_constraint": null,
+          "allowed_hosts": null,
+          "on_immutable_downgrade": null,
+          "on_provenance_downgrade": null,
+          "on_host_change": null,
+          "on_size_anomaly": null,
+          "max_size_change_ratio": null
+        }
+      }
+    },
+    "paths": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PathsConfig"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "packages": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/PackageConfig"
+      },
+      "default": {}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "DefaultsConfig": {
+      "type": "object",
+      "properties": {
+        "verify_mode": {
+          "$ref": "#/$defs/VerifyMode",
+          "default": "flake"
+        },
+        "flake": {
+          "type": "string",
+          "default": "."
+        },
+        "nix_file": {
+          "description": "Nix expression file passed to `nix-build` when `verify_mode = \"nix-build\"`",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exclude_from_all": {
+          "type": "boolean",
+          "default": false
+        },
+        "fetcher": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FetcherKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url_template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "policy": {
+          "$ref": "#/$defs/PolicyConfig",
+          "default": {
+            "require_immutable": null,
+            "min_release_age": null,
+            "require_signed_commits": null,
+            "include_prereleases": null,
+            "version_constraint": null,
+            "allowed_hosts": null,
+            "on_immutable_downgrade": null,
+            "on_provenance_downgrade": null,
+            "on_host_change": null,
+            "on_size_anomaly": null,
+            "max_size_change_ratio": null
+          }
+        },
+        "url_replacements": {
+          "description": "Prefix rewrites applied to resolved download URLs (e.g. mirrors or internal proxies)",
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "VerifyMode": {
+      "type": "string",
+      "enum": [
+        "flake",
+        "nix-build"
+      ]
+    },
+    "FetcherKind": {
+      "type": "string",
+      "enum": [
+        "fetchurl",
+        "fetchzip",
+        "fixed-output",
+        "cargo-hash",
+        "npm-deps-hash",
+        "pnpm-deps-hash",
+        "vendor-hash"
+      ]
+    },
+    "PolicyConfig": {
+      "type": "object",
+      "properties": {
+        "require_immutable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "min_release_age": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "require_signed_commits": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "include_prereleases": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "version_constraint": {
+          "description": "Optional version range constraint (e.g. `\">=1.0, <2.0\"`, `\"^2026.12\"`, `\"~1.4\"`)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "allowed_hosts": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "on_immutable_downgrade": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViolationAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "on_provenance_downgrade": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViolationAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "on_host_change": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViolationAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "on_size_anomaly": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ViolationAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "max_size_change_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ViolationAction": {
+      "type": "string",
+      "enum": [
+        "deny",
+        "warn",
+        "allow"
+      ]
+    },
+    "PathsConfig": {
+      "type": "object",
+      "properties": {
+        "lock": {
+          "description": "Path (relative to nix-upkeep.toml unless absolute) for the lockfile",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nix": {
+          "description": "Path (relative to nix-upkeep.toml unless absolute) for generated sources.nix",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "PackageConfig": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/SourceConfig"
+        },
+        "fetcher": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FetcherKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url_template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build_targets": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude_from_all": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "policy": {
+          "$ref": "#/$defs/PolicyConfig",
+          "default": {
+            "require_immutable": null,
+            "min_release_age": null,
+            "require_signed_commits": null,
+            "include_prereleases": null,
+            "version_constraint": null,
+            "allowed_hosts": null,
+            "on_immutable_downgrade": null,
+            "on_provenance_downgrade": null,
+            "on_host_change": null,
+            "on_size_anomaly": null,
+            "max_size_change_ratio": null
+          }
+        },
+        "nix": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NixPackageConfig"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "verify": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AttestationConfig"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "auth_token_env": {
+          "description": "Environment variable holding a Bearer token for registry API requests",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checksum_url": {
+          "description": "URL template for a SHA-256 checksum file (e.g. SHASUMS256.txt).\nWhen set alongside `verify`, signature verification runs against the\nchecksum file instead of individual archives.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "asset_pattern": {
+          "description": "Optional regex for matching release assets by filename (used when url_template is omitted)",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groups": {
+          "description": "Optional group labels used by `--group` / `--exclude-group`",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assets": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/AssetConfig"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "assets"
+      ]
+    },
+    "SourceConfig": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "github-release"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "tag_prefix": {
+              "type": "string",
+              "default": ""
+            },
+            "tag_pattern": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "repo"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "github-branch"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            },
+            "required_workflows": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "repo",
+            "branch"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "git"
+            },
+            "url": {
+              "type": "string"
+            },
+            "branch": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tag_prefix": {
+              "type": "string",
+              "default": ""
+            },
+            "tag_pattern": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "url"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "url"
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "version"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "aqua"
+            },
+            "id": {
+              "description": "Aqua package identifier in `owner/repo` (or subpath) format",
+              "type": "string"
+            },
+            "registry_url": {
+              "description": "Override base URL for aqua-registry `pkgs/<id>/registry.yaml`",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "packslip"
+            },
+            "manifest_url": {
+              "description": "URL to `packslip.sigstore.json` release statement bundle",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "manifest_url"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "npm"
+            },
+            "package": {
+              "description": "npm package name (supports scoped packages like `@scope/pkg`)",
+              "type": "string"
+            },
+            "dist_tag": {
+              "description": "npm dist-tag to track (defaults to `\"latest\"`)",
+              "type": "string",
+              "default": "latest"
+            },
+            "registry": {
+              "description": "Custom npm registry base URL (defaults to `https://registry.npmjs.org`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "package"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "crates-io"
+            },
+            "crate": {
+              "description": "Crate name on crates.io",
+              "type": "string"
+            },
+            "registry": {
+              "description": "Custom crates.io API base URL (defaults to `https://crates.io`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "crate"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "pypi"
+            },
+            "package": {
+              "description": "Package name on PyPI",
+              "type": "string"
+            },
+            "registry": {
+              "description": "Custom PyPI base URL (defaults to `https://pypi.org`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "package"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "go-proxy"
+            },
+            "module": {
+              "description": "Go module path (e.g. `github.com/BurntSushi/toml`)",
+              "type": "string"
+            },
+            "proxy": {
+              "description": "Custom GOPROXY base URL (defaults to `https://proxy.golang.org`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "module"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "gitlab-release"
+            },
+            "project": {
+              "description": "GitLab project path (supports nested groups like `group/sub/repo`)",
+              "type": "string"
+            },
+            "host": {
+              "description": "GitLab instance base URL (defaults to `https://gitlab.com`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tag_prefix": {
+              "type": "string",
+              "default": ""
+            },
+            "tag_pattern": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "project"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "gitlab-branch"
+            },
+            "project": {
+              "description": "GitLab project path (supports nested groups like `group/sub/repo`)",
+              "type": "string"
+            },
+            "host": {
+              "description": "GitLab instance base URL (defaults to `https://gitlab.com`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "branch": {
+              "description": "Branch name to track",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "project",
+            "branch"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "gitea-release"
+            },
+            "repo": {
+              "description": "Gitea / Forgejo / Codeberg repository in `owner/repo` format",
+              "type": "string"
+            },
+            "host": {
+              "description": "Gitea / Forgejo instance base URL (defaults to `https://codeberg.org`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "tag_prefix": {
+              "type": "string",
+              "default": ""
+            },
+            "tag_pattern": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "repo"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "rubygems"
+            },
+            "gem": {
+              "description": "Gem name on RubyGems",
+              "type": "string"
+            },
+            "registry": {
+              "description": "Custom RubyGems base URL (defaults to `https://rubygems.org`)",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "gem"
+          ]
+        }
+      ]
+    },
+    "NixPackageConfig": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "$ref": "#/$defs/NixPreset"
+        },
+        "pname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "homepage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "description": "SPDX / nixpkgs lib.licenses attribute name(s) (e.g. \"mit\" or [\"asl20\", \"mit\"])",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NixLicense"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "main_program": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_root": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strip_root": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dont_unpack": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "bins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "mans": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "install_dir": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "preset"
+      ]
+    },
+    "NixPreset": {
+      "type": "string",
+      "enum": [
+        "binary",
+        "font",
+        "archive"
+      ]
+    },
+    "NixLicense": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "AttestationConfig": {
+      "oneOf": [
+        {
+          "description": "Verify via GitHub Artifact Attestations (`gh attestation verify`)",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "github-attestation"
+            },
+            "repo": {
+              "type": "string"
+            },
+            "signer_workflow": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "repo"
+          ]
+        },
+        {
+          "description": "Verify via Sigstore `cosign verify-blob`",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "cosign"
+            },
+            "bundle_url": {
+              "type": "string"
+            },
+            "certificate_identity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "certificate_identity_regexp": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "certificate_oidc_issuer": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "bundle_url"
+          ]
+        },
+        {
+          "description": "Verify via `minisign -Vm`",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "minisign"
+            },
+            "sig_url": {
+              "type": "string"
+            },
+            "public_key": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "sig_url",
+            "public_key"
+          ]
+        },
+        {
+          "description": "Verify via detached GPG signature (`gpg --verify`)",
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "gpg"
+            },
+            "sig_url": {
+              "type": "string"
+            },
+            "keyring": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "sig_url"
+          ]
+        }
+      ]
+    },
+    "AssetConfig": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fetcher": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FetcherKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url_template": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "passthru": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

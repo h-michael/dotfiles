@@ -27,7 +27,7 @@ help:
 	@echo ""
 	@echo "Maintenance:"
 	@echo "  make update         - Update flake inputs"
-	@echo "  make pkg-update     - Update custom packages (pkgs/sources.json)"
+	@echo "  make pkg-update     - Update custom packages (nix-upkeep)"
 	@echo "                        Or a single one: make pkg-update PKG=mise"
 	@echo "  make clean          - Remove old generations"
 	@echo "  make nix-gc         - Garbage collect nix store"
@@ -129,9 +129,13 @@ update:
 
 pkg-update:
 	@if [ -n "$(PKG)" ]; then \
-		./scripts/update-pkg.sh "$(PKG)" $(VERSION); \
+		if [ -n "$(VERSION)" ]; then \
+			nix-upkeep update "$(PKG)" --version "$(VERSION)"; \
+		else \
+			nix-upkeep update "$(PKG)"; \
+		fi; \
 	else \
-		./scripts/update-pkg.sh --all; \
+		nix-upkeep update --all; \
 	fi
 
 clean:

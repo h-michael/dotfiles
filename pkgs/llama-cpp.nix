@@ -26,10 +26,9 @@ assert lib.assertOneOf "backend" backend [
 ];
 
 let
-  # Build number, revision and hash live in ./sources.json, the single
-  # source shared with the other custom packages and
-  # scripts/update-pkg.sh.
-  sources = (lib.importJSON ./sources.json).llama-cpp;
+  # Build number, tag, revision and hash live in ../nix-upkeep/lock.json,
+  # managed by nix-upkeep via ../nix-upkeep/config.toml.
+  sources = (lib.importJSON ../nix-upkeep/lock.json).packages.llama-cpp;
 
   inherit (sources) rev;
   build = sources.version;
@@ -51,7 +50,7 @@ let
 in
 stdenv.mkDerivation {
   pname = "llama-cpp";
-  version = "${sources.tagPrefix}${build}";
+  version = sources.tag;
 
   src = fetchFromGitHub {
     owner = "ggml-org";

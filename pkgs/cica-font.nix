@@ -5,33 +5,17 @@
 }:
 
 let
-  # Version and hash live in ./sources.json, the single source shared
-  # with mise and scripts/update-pkg.sh.
-  sources = (lib.importJSON ./sources.json).cica-font;
+  # Version, asset URL and hash live in ../nix-upkeep/lock.json, managed
+  # by nix-upkeep via ../nix-upkeep/config.toml.
+  sources = (lib.importJSON ../nix-upkeep/lock.json).packages.cica-font;
 
   inherit (sources) version;
-
-  tag = "${sources.tagPrefix}${version}";
-
-  url =
-    lib.replaceStrings
-      [ "{repo}" "{tag}" "{version}" ]
-      [
-        sources.repo
-        tag
-        version
-      ]
-      sources.urlTemplate;
 in
 stdenvNoCC.mkDerivation {
   pname = "cica";
   inherit version;
 
-  src = fetchzip {
-    inherit url;
-    hash = sources.assets.src.hash;
-    stripRoot = false;
-  };
+  src = fetchzip (sources.assets.src // { stripRoot = false; });
 
   installPhase = ''
     runHook preInstall

@@ -5,41 +5,24 @@
 }:
 
 let
-  # Version, asset names and hashes live in ./sources.json, the single
-  # source shared with cica-font and scripts/update-pkg.sh. mise is
-  # taken from the official GitHub release binaries because nixpkgs
-  # reflects new releases only after its staging cycle and often has
-  # no cached build yet. The Linux assets are the static musl builds,
-  # which run on NixOS as-is.
-  sources = (lib.importJSON ./sources.json).mise;
+  # Version, asset URLs and hashes live in ../nix-upkeep/lock.json, managed
+  # by nix-upkeep via ../nix-upkeep/config.toml. mise is taken from the official
+  # GitHub release binaries because nixpkgs reflects new releases only
+  # after its staging cycle and often has no cached build yet. The Linux
+  # assets are the static musl builds, which run on NixOS as-is.
+  sources = (lib.importJSON ../nix-upkeep/lock.json).packages.mise;
 
   inherit (sources) version;
-
-  tag = "${sources.tagPrefix}${version}";
 
   asset =
     sources.assets.${stdenvNoCC.hostPlatform.system}
       or (throw "mise: no official binary for ${stdenvNoCC.hostPlatform.system}");
-
-  url =
-    lib.replaceStrings
-      [ "{repo}" "{tag}" "{version}" "{name}" ]
-      [
-        sources.repo
-        tag
-        version
-        asset.name
-      ]
-      sources.urlTemplate;
 in
 stdenvNoCC.mkDerivation {
   pname = "mise";
   inherit version;
 
-  src = fetchurl {
-    inherit url;
-    hash = asset.hash;
-  };
+  src = fetchurl asset;
 
   sourceRoot = "mise";
 
