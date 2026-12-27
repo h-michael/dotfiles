@@ -93,3 +93,22 @@ passthru = "deps"
 [packages.loom.assets.pnpmDeps]
 fetcher = "fixed-output"
 passthru = "pnpmDeps"
+
+[packages.deepseek-harness]
+build_targets = ["deepseek-harness", "deepseek-harness.passthru.tests.web-boot"]
+
+[packages.deepseek-harness.source]
+type = "github-release"
+repo = "deepseek-ai/deepseek-harness"
+tag_prefix = "dsh-v"
+
+[packages.deepseek-harness.policy]
+include_prereleases = true
+
+[packages.deepseek-harness.assets.src]
+fetcher = "fetchzip"
+url_template = "https://github.com/{repo}/archive/{rev}.tar.gz"
+
+[packages.deepseek-harness.assets.pnpmDeps]
+fetcher = "fixed-output"
+passthru = "pnpmDeps"
