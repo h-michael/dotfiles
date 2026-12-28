@@ -185,6 +185,8 @@
   environment.systemPackages = with pkgs; [
     nvme-cli
     smartmontools
+    gptfdisk
+    parted
     pciutils
     sysstat
     ddrescue
