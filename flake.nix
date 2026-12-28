@@ -42,6 +42,11 @@
     # Private companion config: modules that are not published.
     dotfiles-private.url = "git+https://github.com/h-michael/dotfiles-private.git";
 
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     microvm = {
       url = "github:microvm-nix/microvm.nix";
       inputs.nixpkgs.follows = "nixpkgs";

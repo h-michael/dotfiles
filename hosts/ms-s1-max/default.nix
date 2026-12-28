@@ -10,6 +10,8 @@
   imports = [
     ../linux/common.nix
     ./hardware-configuration.nix
+    ./disko.nix
+    inputs.disko.nixosModules.disko
     inputs.dotfiles-private.nixosModules."ms-s1-max"
   ];
 
@@ -78,6 +80,14 @@
     luks.devices.cryptlvm = {
       device = "/dev/disk/by-uuid/47d5b5a8-226d-4574-bcda-0fc32efbdf59";
       crypttabExtraOpts = [ "tpm2-device=auto" ];
+    };
+    luks.devices.cryptkingston = {
+      device = "/dev/disk/by-uuid/bafd88d5-1f5d-4933-ace5-37399b2c6aef";
+      allowDiscards = true;
+      crypttabExtraOpts = [
+        "tpm2-device=auto"
+        "nofail"
+      ];
     };
   };
 
