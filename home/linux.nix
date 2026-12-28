@@ -75,6 +75,14 @@
     dbeaver-bin # Database management tool
     wireshark # Network protocol analyzer
 
+    # Browsers & media
+    (google-chrome.override {
+      commandLineArgs = [
+        "--ozone-platform=wayland"
+        "--enable-wayland-ime"
+      ];
+    })
+
     # media
     vlc
     obs-studio
