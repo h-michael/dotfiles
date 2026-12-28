@@ -324,6 +324,7 @@
     "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.rocmPackages.clr}"
     # swtpm-localca runs as tss and cannot create a top-level /var/lib entry.
     "d     /var/lib/swtpm-localca 0750 tss tss -"
+    "d     /mnt/disk2             0755 ${username} ${username} -"
   ];
 
   environment.systemPackages = with pkgs; [
