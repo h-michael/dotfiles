@@ -38,6 +38,64 @@ opt.modelineexpr = false
 -- Use clipboard register.
 opt.clipboard:append({ "unnamedplus" })
 
+-- Over SSH or headless panes (where Wayland/X11 clipboard tools are unavailable),
+-- send yanks via OSC 52 so the client terminal clipboard receives them.
+-- Mirror yanks to a shared state file for paste because herdr does not forward
+-- OSC 52 reads; this allows plain `p` across Neovim instances on the same host.
+if vim.env.SSH_CONNECTION or vim.env.SSH_TTY or (not vim.env.WAYLAND_DISPLAY and not vim.env.DISPLAY) then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local copy_plus = osc52.copy("+")
+	local copy_star = osc52.copy("*")
+	local state_dir = vim.fn.stdpath("state")
+	local clip_path = state_dir .. "/clipboard.json"
+
+	local function write_shared_clipboard(lines, regtype)
+		if not vim.uv.fs_stat(state_dir) then
+			vim.fn.mkdir(state_dir, "p")
+		end
+		local payload = vim.json.encode({ lines = lines, regtype = regtype })
+		local tmp_path = clip_path .. "." .. vim.fn.getpid() .. ".tmp"
+		local ok = pcall(vim.fn.writefile, { payload }, tmp_path)
+		if ok then
+			vim.uv.fs_rename(tmp_path, clip_path)
+		end
+	end
+
+	local function read_shared_clipboard()
+		if not vim.uv.fs_stat(clip_path) then
+			return { {}, "v" }
+		end
+		local ok_read, content = pcall(vim.fn.readfile, clip_path)
+		if not ok_read or #content == 0 then
+			return { {}, "v" }
+		end
+		local ok_dec, data = pcall(vim.json.decode, table.concat(content, "\n"))
+		if not ok_dec or type(data) ~= "table" or type(data.lines) ~= "table" then
+			return { {}, "v" }
+		end
+		return { data.lines, data.regtype or "v" }
+	end
+
+	local function copy_and_mirror(sender)
+		return function(lines, regtype)
+			write_shared_clipboard(lines, regtype)
+			sender(lines, regtype)
+		end
+	end
+
+	vim.g.clipboard = {
+		name = "OSC 52 + shared state file",
+		copy = {
+			["+"] = copy_and_mirror(copy_plus),
+			["*"] = copy_and_mirror(copy_star),
+		},
+		paste = {
+			["+"] = read_shared_clipboard,
+			["*"] = read_shared_clipboard,
+		},
+	}
+end
+
 -- Enable backspace delete indent and newline.
 opt.backspace = { "indent", "eol", "start" }
 
