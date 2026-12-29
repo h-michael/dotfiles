@@ -1,12 +1,13 @@
 { pkgs, ... }:
 
 {
-  # GTK im-module settings for fcitx5 (XWayland apps)
-  # Wayland native apps use text-input-v3 protocol automatically
-  gtk = {
-    gtk3.extraConfig.gtk-im-module = "fcitx";
-    gtk4.extraConfig.gtk-im-module = "fcitx";
-  };
+  # GTK im-module settings are set by the i18n.inputMethod module
+  # (with waylandFrontend below, gtk-im-module="fcitx" applies to
+  # X11 apps; Wayland apps use the text-input-v3 route instead).
+
+  # With waylandFrontend the i18n module leaves QT_IM_MODULE
+  # unset; set it here so Qt apps use the fcitx5-qt plugin.
+  home.sessionVariables.QT_IM_MODULE = "fcitx";
 
   # Use home-manager's i18n.inputMethod module for fcitx5
   # Reference: https://wiki.nixos.org/wiki/Fcitx5
@@ -19,6 +20,9 @@
       # Hyprland and Niri start it from their own session config instead
       # (verified 2026-11-28).
       systemd.enable = false;
+      # Wayland input method frontend: the module then leaves
+      # GTK_IM_MODULE and QT_IM_MODULE unset.
+      waylandFrontend = true;
       addons = with pkgs; [
         fcitx5-mozc
         fcitx5-gtk
