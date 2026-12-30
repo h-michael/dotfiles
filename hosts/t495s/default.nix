@@ -7,28 +7,6 @@
 }:
 
 let
-  # Applies the power settings for one power source. "auto" picks the
-  # source from the AC adapter's current online state.
-  powerProfileApply = pkgs.writeShellScript "power-profile-apply" ''
-    mode="$1"
-    if [ "$mode" = auto ]; then
-      if [ "$(cat /sys/class/power_supply/AC/online)" = 1 ]; then
-        mode=ac
-      else
-        mode=bat
-      fi
-    fi
-    # Only the profile switch lives here: PCIe ASPM is disabled by
-    # this machine's BIOS (the kernel has no ASPM control), and the
-    # amdgpu power_dpm_state knob has no effect in its auto mode;
-    # both were tried and verified ineffective on 2026-12-01.
-    if [ "$mode" = bat ]; then
-      ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set power-saver || true
-    else
-      ${pkgs.power-profiles-daemon}/bin/powerprofilesctl set balanced || true
-    fi
-  '';
-
   # Idle suspend gate used by the idle daemons below: suspend only
   # on battery. On AC the machine never falls asleep on its own;
   # explicit manual suspends do not pass through here.
@@ -105,61 +83,23 @@ in
     IdleAction = "ignore";
   };
 
-  # Wi-Fi power saving on this laptop (NetworkManager default is off
-  # unless a connection overrides it).
-  networking.networkmanager.wifi.powersave = true;
-
   # Requires enrolling fingerprints per user after switching with
   # `sudo fprintd-enroll $USER` (omitting the user enrolls for root).
   services.fprintd.enable = true;
 
-  # Power profiles daemon backs powerprofilesctl in power-profile-apply.
-  services.power-profiles-daemon.enable = true;
-
-  # Switch the power settings when the AC adapter (un)plugs, and once
-  # at boot for the source that is already connected.
-  systemd.services.power-profile-battery = {
-    description = "Power settings for battery use";
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${powerProfileApply} bat";
+  services.tlp = {
+    enable = true;
+    settings = {
+      CPU_SCALING_GOVERNOR_ON_AC = "schedutil";
+      CPU_SCALING_GOVERNOR_ON_BAT = "schedutil";
+      CPU_BOOST_ON_AC = 1;
+      CPU_BOOST_ON_BAT = 0;
+      START_CHARGE_THRESH_BAT0 = 85;
+      STOP_CHARGE_THRESH_BAT0 = 90;
+      WIFI_PWR_ON_AC = "off";
+      WIFI_PWR_ON_BAT = "on";
     };
   };
-  systemd.services.power-profile-ac = {
-    description = "Power settings for AC use";
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${powerProfileApply} ac";
-    };
-  };
-  systemd.services.power-profile-init = {
-    description = "Apply power settings for the current power source";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${powerProfileApply} auto";
-    };
-  };
-  # Charge thresholds live in the EC; re-apply them at boot so the
-  # setting survives an EC reset. End goes first: a start value that
-  # is not below the current end threshold is rejected.
-  systemd.services.battery-charge-threshold = {
-    description = "Set battery charge thresholds (start 85, stop 90)";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = pkgs.writeShellScript "battery-charge-threshold" ''
-        B=/sys/class/power_supply/BAT0
-        echo 90 > $B/charge_control_end_threshold
-        echo 85 > $B/charge_control_start_threshold
-      '';
-    };
-  };
-  services.udev.extraRules = ''
-    ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="1", TAG+="systemd", ENV{SYSTEMD_WANTS}="power-profile-ac.service"
-    ACTION=="change", SUBSYSTEM=="power_supply", ATTR{type}=="Mains", ATTR{online}=="0", TAG+="systemd", ENV{SYSTEMD_WANTS}="power-profile-battery.service"
-  '';
 
   home-manager.users.${username} = {
     programs.plasma.enable = lib.mkForce false;
