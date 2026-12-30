@@ -7,6 +7,20 @@ NixOS and Home Manager configuration managed with Nix Flakes.
 - **NixOS** (x86_64-linux)
 - **macOS** (aarch64-darwin) - nix-darwin + standalone Home Manager
 
+## Bootstrap
+
+On a fresh machine where `make` is not installed yet (on macOS, install Nix first):
+
+```bash
+# NixOS
+./bootstrap.sh ms-s1-max  # or t495s
+
+# macOS
+./bootstrap.sh
+```
+
+After the first switch, `make` is available via Home Manager.
+
 ## Commands
 
 ```bash
