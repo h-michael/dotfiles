@@ -16,6 +16,19 @@ let
     fi
   '';
 
+  # Display-off gates for battery: turn monitors off only on battery.
+  dpmsOffOnBatteryHyprland = pkgs.writeShellScriptBin "dpms-off-on-battery-hyprland" ''
+    if [ "$(cat /sys/class/power_supply/AC/online)" != 1 ]; then
+      exec hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'
+    fi
+  '';
+
+  dpmsOffOnBatteryNiri = pkgs.writeShellScriptBin "dpms-off-on-battery-niri" ''
+    if [ "$(cat /sys/class/power_supply/AC/online)" != 1 ]; then
+      exec ${pkgs.niri}/bin/niri msg action power-off-monitors
+    fi
+  '';
+
   # Opens the ms-s1-max Plasma desktop in a window here, for the
   # duration of one connection. See hosts/t495s/ms-desktop.ts.
   msDesktop = pkgs.writeTextFile {
@@ -107,6 +120,8 @@ in
     home.packages = [
       suspendOnBattery
       msDesktop
+      dpmsOffOnBatteryHyprland
+      dpmsOffOnBatteryNiri
       pkgs.freerdp
     ];
 
@@ -123,6 +138,7 @@ in
       builtins.concatStringsSep " " [
         "${pkgs.swayidle}/bin/swayidle -w"
         "timeout 600 '${pkgs.swaylock}/bin/swaylock -f'"
+        "timeout 300 '${dpmsOffOnBatteryNiri}/bin/dpms-off-on-battery-niri'"
         "timeout 600 '${pkgs.niri}/bin/niri msg action power-off-monitors'"
         "resume '${pkgs.niri}/bin/niri msg action power-on-monitors'"
         "timeout 900 '${suspendOnBattery}/bin/suspend-on-battery'"
