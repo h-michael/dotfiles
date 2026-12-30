@@ -147,7 +147,6 @@
     cliphist # Clipboard history manager
     wev # Event viewer (debug)
     wlr-randr # Display configuration (like xrandr)
-    awww # Wallpaper daemon (animated support)
     imv # Image viewer for Wayland
     wdisplays # GUI display configuration
     libnotify # notify-send for notifications

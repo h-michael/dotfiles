@@ -176,13 +176,6 @@ hl.gesture({
 	end,
 })
 
--- Per-device input config
--- See https://wiki.hyprland.org/Configuring/Keywords/#per-device-input-configs
-hl.device({
-	name = "epic-mouse-v1",
-	sensitivity = -0.5,
-})
-
 -------------------
 --- KEYBINDINGS ---
 -------------------
@@ -218,7 +211,7 @@ hl.bind(
 	{ description = "Window actions menu" }
 )
 hl.bind(mod .. " + P", hl.dsp.exec_cmd(menu), { description = "Application menu" })
-hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd("hyprlock"), { description = "Lock screen" })
+hl.bind(mod .. " + SHIFT + L", hl.dsp.exec_cmd("loginctl lock-session"), { description = "Lock screen" })
 hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"), { description = "Toggle split (dwindle)" })
 
 -- Move focus with mod + arrow keys

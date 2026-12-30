@@ -45,6 +45,27 @@
     # Shared between Hyprland and niri (excluded from Plasma to avoid
     # conflicts with KDE's built-in equivalents: Klipper, Solid, Plasma applets)
 
+    polkit-kde-agent = {
+      Unit = {
+        Description = "Polkit authentication agent";
+        PartOf = [ "graphical-session.target" ];
+        After = [ "graphical-session.target" ];
+      };
+      Service = {
+        Type = "simple";
+        ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
+        Restart = "on-failure";
+        RestartSec = 2;
+        Slice = "session.slice";
+      };
+      Install = {
+        WantedBy = [
+          "hyprland-session.target"
+          "niri-session.target"
+        ];
+      };
+    };
+
     nm-applet = {
       Unit = {
         Description = "Network Manager applet";

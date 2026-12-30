@@ -13,9 +13,6 @@ end
 
 set -gx RIPGREP_CONFIG_PATH $XDG_CONFIG_HOME/ripgreprc
 
-# pkg-config
-set -gx PKG_CONFIG_PATH $HOME/.nix-profile/lib/pkgconfig
-
 # LANGUAGE must be set by en_US
 set -gx LANGUAGE en_US.UTF-8
 set -gx LANG $LANGUAGE
@@ -54,21 +51,12 @@ set -gx LS_COLORS 'di=34:ln=35:so=32:pi=33:ex=31:bd=46;34:cd=43;34:su=41;30:sg=4
 
 set -gx INTERACTIVE_FILTER "fzf:peco:percol:gof:pick"
 
-# gtags
-set -gx GTAGSCONF "$HOME/.globalrc"
-set -gx GTAGSLIBPATH /usr/lib/gtags
-set -gx GTAGSLABEL pygments
-
 [ -f ~/.secret ]; and source ~/.secret
 
 # For Enpass
 set -gx QT_AUTO_SCREEN_SCALE_FACTOR 0
 
 set -gx SSH_KEY_PATH $HOME/.ssh/id_rsa
-
-if [ -n $SSH_CONNECTION ]
-    set -x EDITOR nvim
-end
 
 # The next lines initialize the Google Cloud SDK.
 # This is only needed for interactive sessions to provide completions and helpers.
@@ -90,7 +78,6 @@ end
 set -gx CLOUDSDK_PYTHON_SITEPACKAGES 1
 
 # Nvim
-set -gx DEIN_CACHE_PATH $XDG_CACHE_HOME/dein-nvim/.cache
 set -gx NVIM_SHARED_PATH $HOME/.local/share/nvim
 # stdpath("log"), where Neovim writes lsp.log
 set -gx LSP_LOG_PATH $HOME/.local/state/nvim/logs/lsp.log
@@ -100,11 +87,6 @@ set -gx CMAKE_EXPORT_COMPILE_COMMANDS ON
 
 # Rust
 set -gx SCCACHE_CACHE_SIZE 50G
-
-# Display
-set -g theme_color_scheme gruvbox
-set -g theme_display_docker_machine no
-set -g theme_display_virtualenv no
 
 set -gx DENO_INSTALL $HOME/.deno
 
