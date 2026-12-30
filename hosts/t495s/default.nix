@@ -94,6 +94,10 @@ in
   # unless a connection overrides it).
   networking.networkmanager.wifi.powersave = true;
 
+  # Requires enrolling fingerprints per user after switching with
+  # `sudo fprintd-enroll $USER` (omitting the user enrolls for root).
+  services.fprintd.enable = true;
+
   # Switch the power settings when the AC adapter (un)plugs, and once
   # at boot for the source that is already connected.
   systemd.services.power-profile-battery = {
