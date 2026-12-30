@@ -30,6 +30,8 @@
 
   boot.loader.timeout = null;
 
+  services.desktopManager.plasma6.enable = true;
+
   # zram: ~8 GiB of in-RAM swap (~7% of ~124 GiB OS-visible RAM).
   # vm.swappiness is deliberately left at the default here: the page cache
   # holds the local LLM model files, so the reclaim balance must not shift

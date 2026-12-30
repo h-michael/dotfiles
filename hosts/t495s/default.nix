@@ -55,6 +55,10 @@ in
     ./hardware-configuration.nix
   ];
 
+  # Keep SDDM from the shared config, but do not install Plasma on this
+  # laptop; Hyprland and niri are the available sessions.
+  services.desktopManager.plasma6.enable = lib.mkForce false;
+
   boot.loader.timeout = 3;
 
   # zram: half of RAM as in-RAM swap, and
@@ -151,6 +155,8 @@ in
   '';
 
   home-manager.users.${username} = {
+    programs.plasma.enable = lib.mkForce false;
+
     home.packages = [
       suspendOnBattery
       msDesktop
