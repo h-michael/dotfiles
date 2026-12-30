@@ -80,6 +80,10 @@ in
 
   boot.initrd.services.lvm.enable = true;
 
+  # Hibernate resume from the LVM swap volume (zram cannot hold a
+  # hibernation image). The swap LV is 16 GiB for 16 GB of RAM.
+  boot.resumeDevice = "/dev/mapper/system-swap";
+
   fileSystems."/".options = [
     "compress=zstd"
     "noatime"
