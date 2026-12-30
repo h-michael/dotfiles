@@ -121,11 +121,11 @@
         "uv2nix": "uv2nix"
       },
       "locked": {
-        "lastModified": 1798165500,
-        "narHash": "sha256-BvR8ywtU33tBQSUiGJe5d1YXc3SNVbWutKnMdxQb1xU=",
+        "lastModified": 1798657003,
+        "narHash": "sha256-rzUEvXkbxvufvpigfcbubNpw1+OYXGmCwctLBrZ5hE4=",
         "owner": "NousResearch",
         "repo": "hermes-agent",
-        "rev": "3c9b6bdf88b8717976f117847571c2230c63cd83",
+        "rev": "3b1c99be3870bedfd906b3b57100c1e5290416fe",
         "type": "github"
       },
       "original": {
@@ -162,11 +162,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797704460,
-        "narHash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8=",
+        "lastModified": 1798557078,
+        "narHash": "sha256-XPuF1O8pJPhSQf6oWBFROy2AvwzpNk4UUcANKglFFGI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
+        "rev": "aa0a6b14241f00d344e1a56a9992a61be71b335a",
         "type": "github"
       },
       "original": {
@@ -250,11 +250,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1797493581,
-        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
+        "lastModified": 1798613536,
+        "narHash": "sha256-rI7bDbY2rfK1YowuoHYtnbwXe7WD2nwa+HBCUgoArbw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
+        "rev": "c844c734907996d0ba3628f9b4815934b41e6248",
         "type": "github"
       },
       "original": {
@@ -266,11 +266,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797992934,
-        "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
+        "lastModified": 1798627441,
+        "narHash": "sha256-uL+VwtefSFGHFkQv2/jqwzHQB7WsnK2KZAVAA5dggV8=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
+        "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
         "type": "github"
       },
       "original": {
@@ -287,11 +287,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798166117,
-        "narHash": "sha256-WgDN7Fa8ck8V2zmC8GnkmO6RPlyKlNFzprD317HUths=",
+        "lastModified": 1798653761,
+        "narHash": "sha256-YSsSNVMK7l7xWO12fQoSq9IZWCN3lVvWlu80JljUSrE=",
         "owner": "getpaseo",
         "repo": "paseo",
-        "rev": "e7f1857e0124633eec7ec071d0c57ea2c4739ceb",
+        "rev": "96b10ed426728f239f5e02c7875e762895309a56",
         "type": "github"
       },
       "original": {
