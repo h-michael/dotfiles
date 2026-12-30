@@ -315,7 +315,7 @@ hl.bind(
 hl.bind(
 	mod .. " + SHIFT + R",
 	hl.dsp.exec_cmd(
-		[[pkill wf-recorder || wf-recorder -f ~/Videos/recording_$(date +'%Y%m%d_%H%M%S').mp4 && notify-send "Recording stopped"]]
+		[[if pgrep -x wf-recorder >/dev/null; then pkill -x wf-recorder && notify-send "Recording stopped"; else wf-recorder -f ~/Videos/recording_$(date +'%Y%m%d_%H%M%S').mp4; fi]]
 	),
 	{ description = "Toggle screen recording" }
 )
