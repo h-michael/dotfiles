@@ -117,43 +117,6 @@
         "checkedAt": "2026-12-30T11:44:07.167017095Z"
       }
     },
-    "cargo-nextest": {
-      "version": "0.9.155",
-      "tag": "cargo-nextest-0.9.155",
-      "rev": "2c82cc5b37b681461af90d3a47d144d8873a3f35",
-      "repo": "nextest-rs/nextest",
-      "assets": {
-        "x86_64-linux": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-x86_64-unknown-linux-musl.tar.gz",
-          "hash": "sha256-H6Wv9Kv4cxGgcAEEha7R1xdYGB5tUguQd1WLCyR06mQ="
-        },
-        "aarch64-linux": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-aarch64-unknown-linux-musl.tar.gz",
-          "hash": "sha256-uFz7NKLEzWq//w/cfQ+rfifLrt32iegnHPJXgkPG1Kg="
-        },
-        "aarch64-darwin": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-universal-apple-darwin.tar.gz",
-          "hash": "sha256-r2EBkaUs9ak5OFtJ9b2y7qKAAjWhnsceoqDk40/g/sI="
-        },
-        "x86_64-darwin": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-universal-apple-darwin.tar.gz",
-          "hash": "sha256-r2EBkaUs9ak5OFtJ9b2y7qKAAjWhnsceoqDk40/g/sI="
-        }
-      },
-      "meta": {
-        "sourceType": "github-release",
-        "publishedAt": "2026-12-30T00:53:16Z",
-        "immutable": true,
-        "signedCommit": false,
-        "checkedAt": "2026-12-30T11:44:07.167017095Z",
-        "assetSizes": {
-          "x86_64-linux": 10046701,
-          "aarch64-linux": 9348396,
-          "aarch64-darwin": 17369986,
-          "x86_64-darwin": 17369986
-        }
-      }
-    },
     "arduino-language-server": {
       "version": "0.7.7",
       "tag": "0.7.7",

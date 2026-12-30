@@ -8,35 +8,6 @@ let
   lock = (lib.importJSON lockfile).packages;
 in
 {
-  cargo-nextest = (
-    let
-      sources = lock.cargo-nextest;
-      asset =
-        sources.assets.${pkgs.stdenvNoCC.hostPlatform.system}
-          or (throw "cargo-nextest: no asset for ${pkgs.stdenvNoCC.hostPlatform.system}");
-    in
-    pkgs.stdenvNoCC.mkDerivation {
-      pname = "cargo-nextest";
-      inherit (sources) version;
-      src = pkgs.fetchurl asset;
-      sourceRoot = ".";
-      installPhase = ''
-        runHook preInstall
-        install -Dm755 'cargo-nextest' "$out/bin/cargo-nextest"
-        runHook postInstall
-      '';
-      meta = {
-        description = "Next-generation test runner for Rust";
-        homepage = "https://nexte.st";
-        license = with lib.licenses; [
-          asl20
-          mit
-        ];
-        mainProgram = "cargo-nextest";
-        platforms = builtins.attrNames sources.assets;
-      };
-    }
-  );
   arduino-language-server = (
     let
       sources = lock.arduino-language-server;
