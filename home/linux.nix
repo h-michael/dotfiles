@@ -3,6 +3,7 @@
   pkgs,
   lib,
   inputs,
+  hostName ? "darwin",
   ...
 }:
 
@@ -92,7 +93,7 @@
 
     # AI & productivity
     pkgs.unstable.opencode # AI coding agent (unstable version)
-    pkgs.deepseek-harness # DeepSeek Harness (dsh, managed via nix-upkeep)
+    (lib.mkIf (hostName != "t495s") pkgs.deepseek-harness) # DeepSeek Harness (dsh, managed via nix-upkeep)
     pkgs.unstable.antigravity-ide-fhs
     pkgs.unstable.antigravity-cli
     pkgs.unstable.antigravity-hub # Antigravity 2.0 app (binary: antigravity)
