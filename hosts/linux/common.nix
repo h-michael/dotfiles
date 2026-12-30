@@ -30,6 +30,14 @@
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
   services.udisks2.enable = true;
+  services.fwupd.enable = true;
+  services.fstrim.enable = true;
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+  };
+  services.journald.settings.Journal.SystemMaxUse = "500M";
+  systemd.oomd.enableUserSlices = true;
 
   services.logind.settings.Login = {
     HandleLidSwitch = "suspend-then-hibernate";
@@ -126,7 +134,7 @@
   # over disk swap. Size and swappiness are set per host.
   zramSwap = {
     enable = true;
-    algorithm = "lzo-rle";
+    algorithm = "zstd";
     priority = 100;
   };
 
@@ -151,11 +159,22 @@
     enable32Bit = true;
   };
 
-  programs.ssh.extraConfig = ''
-    ServerAliveInterval 15
-    ServerAliveCountMax 3
-    ConnectTimeout 10
-  '';
+  programs.ssh = {
+    startAgent = true;
+    extraConfig = ''
+      ServerAliveInterval 15
+      ServerAliveCountMax 3
+      ConnectTimeout 10
+    '';
+  };
+  # Avoid conflict with programs.ssh.startAgent.
+  services.gnome.gcr-ssh-agent.enable = false;
+
+  programs.nh = {
+    enable = true;
+    flake = "/home/${username}/ghq/github.com/h-michael/dotfiles";
+  };
+  programs.nix-index.enable = true;
 
   programs.fish.enable = true;
   documentation.man.cache.enable = false;
@@ -179,8 +198,6 @@
   };
 
   users.groups.${username} = { };
-
-  security.sudo.wheelNeedsPassword = false;
 
   environment.systemPackages = with pkgs; [
     nvme-cli
@@ -211,7 +228,7 @@
     usbutils
     tpm2-tools
     nixfmt-tree
-    dunst
+    comma
     brightnessctl
     playerctl
     networkmanagerapplet

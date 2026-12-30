@@ -51,6 +51,7 @@
     options = [
       "defaults"
       "compress=zstd"
+      "noatime"
     ];
   };
 

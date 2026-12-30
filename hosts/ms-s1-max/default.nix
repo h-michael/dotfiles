@@ -30,10 +30,11 @@
 
   boot.loader.timeout = null;
 
-  # zram: ~8 GiB of in-RAM swap. vm.swappiness is deliberately left at the
-  # default here: the page cache holds the local LLM model files, so the
-  # reclaim balance must not shift against it.
-  zramSwap.memoryPercent = 25;
+  # zram: ~8 GiB of in-RAM swap (~7% of ~124 GiB OS-visible RAM).
+  # vm.swappiness is deliberately left at the default here: the page cache
+  # holds the local LLM model files, so the reclaim balance must not shift
+  # against it.
+  zramSwap.memoryPercent = 7;
 
   # Keep Plasma's lock and display-off timers aligned with the Wayland sessions.
   # This desktop must not auto-suspend while connected to AC power.
@@ -79,6 +80,7 @@
     # LUKS encryption with TPM2 auto-unlock (systemd initrd)
     luks.devices.cryptlvm = {
       device = "/dev/disk/by-uuid/47d5b5a8-226d-4574-bcda-0fc32efbdf59";
+      allowDiscards = true;
       crypttabExtraOpts = [ "tpm2-device=auto" ];
     };
     luks.devices.cryptkingston = {
@@ -132,7 +134,6 @@
 
   # Networking
   networking.hostName = "ms-s1-max";
-  networking.networkmanager.enable = true;
   networking.firewall = {
     enable = true;
     extraCommands = ''
@@ -154,16 +155,12 @@
   programs.steam.localNetworkGameTransfers.openFirewall = true;
 
   # Bluetooth (with MT7925 workarounds)
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-    settings = {
-      General = {
-        Experimental = true;
-      };
-      Policy = {
-        AutoEnable = true;
-      };
+  hardware.bluetooth.settings = {
+    General = {
+      Experimental = true;
+    };
+    Policy = {
+      AutoEnable = true;
     };
   };
   # Disable TP-Link Bluetooth USB Adapter (use internal MT7925 instead)
@@ -309,15 +306,9 @@
 
   # AMD GPU (Strix Halo / RDNA 3.5)
   # Reference: https://wiki.nixos.org/wiki/AMD_GPU
-  hardware.graphics = {
-    enable = true;
-    # 32-bit application support (Steam, Wine, etc.)
-    enable32Bit = true;
-    # OpenCL support via ROCm
-    extraPackages = with pkgs; [
-      rocmPackages.clr.icd
-    ];
-  };
+  hardware.graphics.extraPackages = with pkgs; [
+    rocmPackages.clr.icd
+  ];
 
   # HIP support for AMD GPU (many applications hardcode /opt/rocm/hip path)
   systemd.tmpfiles.rules = [

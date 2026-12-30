@@ -111,7 +111,7 @@ build:
 	nixos-rebuild build --flake .#$(NIXOS_HOST)
 
 test:
-	sudo nixos-rebuild dry-activate --flake .#$(NIXOS_HOST)
+	nixos-rebuild dry-activate --sudo --flake .#$(NIXOS_HOST)
 
 diff: build
 	@nvd diff /run/current-system ./result

@@ -64,19 +64,26 @@ in
   boot.loader.systemd-boot = {
     enable = true;
     configurationLimit = 10;
-    editor = true;
+    editor = false;
     consoleMode = "keep";
   };
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.initrd.luks.devices."cryptroot" = {
     device = "/dev/disk/by-uuid/18cdeee4-a471-43f1-82a8-b753a2ab8fd6";
+    allowDiscards = true;
   };
 
   boot.initrd.services.lvm.enable = true;
 
   fileSystems."/".options = [
+    "compress=zstd"
+    "noatime"
     "x-systemd.device-timeout=infinity"
+  ];
+  fileSystems."/home".options = [
+    "compress=zstd"
+    "noatime"
   ];
 
   networking.hostName = "t495s";
@@ -170,6 +177,4 @@ in
       ]
     );
   };
-
-  programs.nix-ld.enable = true;
 }
