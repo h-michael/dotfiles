@@ -45,12 +45,12 @@ in
     gtk4.theme = config.gtk.theme;
   };
 
-  # Qt dark theme (follows GTK)
-  qt = {
-    enable = true;
-    platformTheme.name = "qtct";
-    style.name = "Fusion";
-  };
+  # Qt dark theme for non-Plasma sessions (Hyprland/niri set QT_QPA_PLATFORMTHEME
+  # and QT_STYLE_OVERRIDE in their own session env so Plasma keeps KDE native theming).
+  home.packages = [
+    pkgs.libsForQt5.qt5ct
+    pkgs.kdePackages.qt6ct
+  ];
 
   xdg.configFile."qt5ct/qt5ct.conf".text = mkQtctConfig "qt5ct";
   xdg.configFile."qt5ct/colors/Tokyonight.conf".text = qtctTokyonightPalette;

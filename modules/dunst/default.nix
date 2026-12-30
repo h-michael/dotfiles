@@ -106,4 +106,16 @@
       };
     };
   };
+
+  # Limit dunst to Hyprland and niri so Plasma keeps its built-in notifications.
+  systemd.user.services.dunst = {
+    Unit.ConditionEnvironment = lib.mkForce [
+      "|HYPRLAND_INSTANCE_SIGNATURE"
+      "|NIRI_SOCKET"
+    ];
+    Install.WantedBy = lib.mkForce [
+      "hyprland-session.target"
+      "niri-session.target"
+    ];
+  };
 }

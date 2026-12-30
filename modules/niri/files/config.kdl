@@ -5,6 +5,8 @@
 environment {
     XCURSOR_THEME "breeze_cursors"
     XCURSOR_SIZE "24"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    QT_STYLE_OVERRIDE "Fusion"
     MOZ_ENABLE_WAYLAND "1"
     ELECTRON_OZONE_PLATFORM_HINT "x11"
     BROWSER "google-chrome-stable"
@@ -144,6 +146,17 @@ window-rule {
 window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"#
     default-column-width { proportion 1.0; }
+}
+
+// Keep password manager windows and notifications out of screen shares
+window-rule {
+    match app-id=r#"^[Ee]npass$"#
+    block-out-from "screencast"
+}
+
+layer-rule {
+    match namespace="^notifications$"
+    block-out-from "screencast"
 }
 
 // Keybindings
