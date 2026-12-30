@@ -13,6 +13,8 @@
     "tray",
     "systemd-failed-units",
     "custom/brightness",
+    "custom/network",
+    "custom/bluetooth",
     "pulseaudio",
     "cpu",
     "memory",
