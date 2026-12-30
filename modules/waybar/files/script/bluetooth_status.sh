@@ -10,10 +10,11 @@ if bluetoothctl show | grep -q "Powered: yes"; then
   status="ON"
   icon="󰂯"
 
-  if bluetoothctl info | grep -q "Connected: yes"; then
+  connected=$(bluetoothctl devices Connected 2>/dev/null | sed -n 's/^Device [0-9A-Fa-f:]* //p' | paste -sd ', ' - || true)
+  if [[ -n "$connected" ]]; then
     status="CONNECTED"
     icon="󰂱"
-    connections=$(bluetoothctl info | grep "Name" | cut -d' ' -f2-)
+    connections="$connected"
   fi
 fi
 
