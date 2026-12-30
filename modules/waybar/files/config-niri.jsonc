@@ -47,8 +47,6 @@
     },
     "actions": {
       "on-click-right": "mode",
-      "on-scroll-up": "tz_up",
-      "on-scroll-down": "tz_down",
       "on-scroll-up": "shift_up",
       "on-scroll-down": "shift_down",
     },
@@ -90,7 +88,7 @@
   },
   "systemd-failed-units": {
     "hide-on-ok": false,
-    "format": " {nr_failed}",
+    "format": " {nr_failed}",
     "format-ok": "󰄬",
     "system": true,
     "user": true,
@@ -99,7 +97,8 @@
     "return-type": "json",
     "format": "{}",
     "tooltip": true,
-    "interval": 2,
+    "interval": "once",
+    "signal": 8,
     "exec": "~/.config/waybar/script/brightness_status.ts",
     "on-click": "brightness up",
     "on-click-right": "brightness down",

@@ -40,8 +40,20 @@ async function adjustExternalBrightness(direction: string): Promise<void> {
     stderr: "null",
   });
 
-  // Run in background to avoid blocking
-  cmd.spawn();
+  await cmd.output();
+}
+
+async function refreshWaybar(): Promise<void> {
+  try {
+    const cmd = new Deno.Command("pkill", {
+      args: ["-RTMIN+8", "waybar"],
+      stdout: "null",
+      stderr: "null",
+    });
+    await cmd.output();
+  } catch {
+    // Waybar may not be running (e.g. under Plasma)
+  }
 }
 
 if (await hasInternalDisplay()) {
@@ -49,3 +61,4 @@ if (await hasInternalDisplay()) {
 } else {
   await adjustExternalBrightness(action);
 }
+await refreshWaybar();
