@@ -147,9 +147,9 @@
             inherit (final) config;
           };
         };
-        custom-packages =
-          final: prev:
-          {
+        custom-packages = final: prev: {
+          # nix-upkeep-managed packages, exposed as pkgs.upkeep.*.
+          upkeep = {
             cica-font = final.callPackage ./pkgs/cica-font.nix { };
             mise = final.callPackage ./pkgs/mise.nix { };
             llama-cpp-vulkan = final.callPackage ./pkgs/llama-cpp.nix { backend = "vulkan"; };
@@ -158,6 +158,7 @@
             deepseek-harness = final.callPackage ./pkgs/deepseek-harness/package.nix { };
           }
           // (import ./pkgs/sources.nix { pkgs = final; });
+        };
       };
 
       # NixOS configurations
@@ -219,20 +220,19 @@
           };
         in
         {
-          inherit (pkgs)
+          inherit (pkgs.upkeep)
             mise
             cica-font
-            cargo-nextest
             argo-rollouts
             tombi
             ;
         }
         // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") {
-          inherit (pkgs) llama-cpp-vulkan llama-cpp-rocm;
-          inherit (pkgs) loom;
+          inherit (pkgs.upkeep) llama-cpp-vulkan llama-cpp-rocm;
+          inherit (pkgs.upkeep) loom;
         }
         // nixpkgs.lib.optionalAttrs (system == "x86_64-linux" || system == "aarch64-linux") {
-          inherit (pkgs) deepseek-harness arduino-language-server;
+          inherit (pkgs.upkeep) deepseek-harness arduino-language-server;
         }
       );
 

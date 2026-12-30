@@ -183,7 +183,7 @@
 
   # Fonts (same as NixOS, excluding Linux-specific waybar fonts)
   fonts.packages = with pkgs; [
-    cica-font
+    pkgs.upkeep.cica-font
     noto-fonts
     noto-fonts-color-emoji
     noto-fonts-cjk-sans

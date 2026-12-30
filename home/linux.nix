@@ -54,7 +54,7 @@
     watchman # File watching service
 
     # Language Servers
-    arduino-language-server
+    pkgs.upkeep.arduino-language-server
     omnisharp-roslyn # C# (Unity)
 
     # Container tools
@@ -93,7 +93,7 @@
 
     # AI & productivity
     pkgs.unstable.opencode # AI coding agent (unstable version)
-    (lib.mkIf (hostName != "t495s") pkgs.deepseek-harness) # DeepSeek Harness (dsh, managed via nix-upkeep)
+    (lib.mkIf (hostName != "t495s") pkgs.upkeep.deepseek-harness) # DeepSeek Harness (dsh, managed via nix-upkeep)
     pkgs.unstable.antigravity-ide-fhs
     pkgs.unstable.antigravity-cli
     pkgs.unstable.antigravity-hub # Antigravity 2.0 app (binary: antigravity)

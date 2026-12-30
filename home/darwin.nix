@@ -93,7 +93,7 @@
     readline
 
     # Container & Kubernetes
-    argo-rollouts
+    pkgs.upkeep.argo-rollouts
     kubernetes-helm
     k9s
     kind

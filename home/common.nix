@@ -61,7 +61,7 @@
     home-manager
     gh
     cargo-nextest
-    tombi
+    pkgs.upkeep.tombi
     pkgs.unstable.jujutsu
     # @github/copilot-language-server's published bin path
     # ("../dist/language-server.js") points outside its own package dir.

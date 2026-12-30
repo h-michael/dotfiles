@@ -1,6 +1,6 @@
 .PHONY: switch build test update pkg-update clean nix-gc help setup news diff \
 	brew-update brew-outdated brew-info brew-upgrade brew-check \
-	determinate-check determinate-upgrade
+	determinate-check determinate-upgrade cache-check
 
 # Host auto-detection
 UNAME_S := $(shell uname -s)
@@ -29,6 +29,7 @@ help:
 	@echo "  make update         - Update flake inputs"
 	@echo "  make pkg-update     - Update custom packages (nix-upkeep)"
 	@echo "                        Or a single one: make pkg-update PKG=mise"
+	@echo "  make cache-check    - List what a switch would build locally instead of fetching"
 	@echo "  make clean          - Remove old generations"
 	@echo "  make nix-gc         - Garbage collect nix store"
 	@echo "                        Or keep latest NixOS generations (KEEP=15)"
@@ -137,6 +138,9 @@ pkg-update:
 	else \
 		nix-upkeep update --all; \
 	fi
+
+cache-check:
+	./check-cache.sh $(NIXOS_HOST)
 
 clean:
 	sudo nix-collect-garbage -d
