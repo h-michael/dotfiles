@@ -201,8 +201,8 @@
         ExecStart = builtins.concatStringsSep " " [
           "${pkgs.swayidle}/bin/swayidle -w"
           "timeout 600 '${pkgs.swaylock}/bin/swaylock -f'"
-          "timeout 600 'niri msg action power-off-monitors'"
-          "resume 'niri msg action power-on-monitors'"
+          "timeout 600 '${pkgs.niri}/bin/niri msg action power-off-monitors'"
+          "resume '${pkgs.niri}/bin/niri msg action power-on-monitors'"
           "before-sleep '${pkgs.swaylock}/bin/swaylock -f'"
         ];
         Restart = "on-failure";
