@@ -2,30 +2,40 @@
   "schemaVersion": 1,
   "packages": {
     "mise": {
-      "version": "2026.12.18",
-      "tag": "v2026.12.18",
+      "version": "2026.12.22",
+      "tag": "v2026.12.22",
+      "rev": "28b789153d9376cae51787e5f281d86d24bcfe8a",
       "repo": "jdx/mise",
       "assets": {
         "x86_64-linux": {
-          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-linux-x64-musl.tar.gz",
-          "hash": "sha256-+4XKGcl7OAxHj0Iq4Szc+i0+nqtHT3fWgPH7RZaajOI="
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-linux-x64-musl.tar.gz",
+          "hash": "sha256-K3G6y5LF+STXpWyj7F4s93UdiRDqE//1g6SzcW1zInQ="
         },
         "aarch64-linux": {
-          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-linux-arm64-musl.tar.gz",
-          "hash": "sha256-HiZ+qV8fDpPPT2aAq1cQVhN5g+Rghq1+rZTC5PoZHBU="
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-linux-arm64-musl.tar.gz",
+          "hash": "sha256-NqgjHzvUoDmvUWdSDZCzPBtl4p8lMlyOiOUkQuyL5JE="
         },
         "x86_64-darwin": {
-          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-macos-x64.tar.gz",
-          "hash": "sha256-i0JGb0+I0k1J1MbFB/kSMu1ZWupCAi1IHwQwGDzOs4I="
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-macos-x64.tar.gz",
+          "hash": "sha256-Y+hojtqNcND1Gkda+fjzI1Lov+yxf1W0L0dtjNV+khE="
         },
         "aarch64-darwin": {
-          "url": "https://github.com/jdx/mise/releases/download/v2026.12.18/mise-v2026.12.18-macos-arm64.tar.gz",
-          "hash": "sha256-8VDHoN1K4/5FUV/DQa+6e9eDmQ5xpyMj6A23vY5IHjM="
+          "url": "https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-macos-arm64.tar.gz",
+          "hash": "sha256-Xwad6QB6u4MDCpBE4cXkIfxC4mCLfq1KYLdAmsNZgC0="
         }
       },
       "meta": {
         "sourceType": "github-release",
-        "checkedAt": "2026-12-26T19:27:25.401463333Z"
+        "publishedAt": "2026-12-30T11:02:54Z",
+        "immutable": true,
+        "signedCommit": true,
+        "checkedAt": "2026-12-30T11:44:07.167017095Z",
+        "assetSizes": {
+          "x86_64-linux": 78505405,
+          "aarch64-linux": 88572401,
+          "x86_64-darwin": 92596382,
+          "aarch64-darwin": 69942969
+        }
       }
     },
     "cica-font": {
@@ -44,98 +54,103 @@
       }
     },
     "llama-cpp": {
-      "version": "13534",
-      "tag": "b13534",
-      "rev": "f81a5a79b057ddc4f09ca02718eaa037b16dc07b",
+      "version": "13815",
+      "tag": "b13815",
+      "rev": "68ce80193ffd7c679953756ccc2c1d6486b7ad9d",
       "repo": "ggml-org/llama.cpp",
       "assets": {
         "src": {
-          "url": "https://github.com/ggml-org/llama.cpp/archive/f81a5a79b057ddc4f09ca02718eaa037b16dc07b.tar.gz",
-          "hash": "sha256-Wuoc4WJWdQOSC/GL4Dv2cUJX+DYv2jwcP9EOyygWlns="
+          "url": "https://github.com/ggml-org/llama.cpp/archive/68ce80193ffd7c679953756ccc2c1d6486b7ad9d.tar.gz",
+          "hash": "sha256-0PxB0G/HfR/0XjbXka08TjhU/elvO6GxWJVECfL2KGg="
         }
       },
       "meta": {
         "sourceType": "github-release",
-        "checkedAt": "2026-12-26T19:27:25.401463333Z"
+        "publishedAt": "2026-12-30T10:31:19Z",
+        "immutable": false,
+        "signedCommit": true,
+        "checkedAt": "2026-12-30T11:53:20.388067313Z"
       }
     },
     "loom": {
       "version": "0-unstable-2026-12-20",
-      "rev": "8a0e20004744486e535b469c041a245f8591be42",
+      "rev": "5ab3616f96c2e98e2fcca4513c4dbac24d8ce059",
       "repo": "ROCm/hrx-system",
       "assets": {
-        "src": {
-          "url": "https://github.com/ROCm/hrx-system/archive/8a0e20004744486e535b469c041a245f8591be42.tar.gz",
-          "hash": "sha256-ELOFeUIt52cIOLqVWVw4mVCG4byqYHCC4IjGejVfNlc="
-        },
         "deps": {
           "hash": "sha256-GOUMx81BvlVjpqlqPQgfNC7sEsl3rNmiMJIM2V5NLUE="
         },
         "pnpmDeps": {
           "hash": "sha256-yMbgVbBUiB7XTgebPcAO0eZzzZsz8JG1/+G9hUI7qX4="
+        },
+        "src": {
+          "url": "https://github.com/ROCm/hrx-system/archive/5ab3616f96c2e98e2fcca4513c4dbac24d8ce059.tar.gz",
+          "hash": "sha256-TJNh4svWOjSaAkI/ZIV0+bIsFtHzw/0i+6w9t25awT4="
         }
       },
       "meta": {
         "sourceType": "github-branch",
-        "checkedAt": "2026-12-26T19:27:25.401463333Z"
+        "publishedAt": "2026-12-20T19:27:25Z",
+        "signedCommit": true,
+        "checkedAt": "2026-12-30T11:58:31.53266115Z"
       }
     },
     "deepseek-harness": {
-      "version": "0.4.0-rc.1",
-      "tag": "dsh-v0.4.0-rc.1",
-      "rev": "a27af8b2726eccfcbdbffc1c79b5100248bb81bc",
+      "version": "0.4.1-alpha.1",
+      "tag": "dsh-v0.4.1-alpha.1",
+      "rev": "c66d0951286d8351e85186dc50d660ae2703ba4c",
       "repo": "deepseek-ai/deepseek-harness",
       "assets": {
         "pnpmDeps": {
-          "hash": "sha256-NsJdcUyez25Xjg4t12noUw13K8PWqdZptPJ71rhzSWk="
+          "hash": "sha256-yPMtZ1i6g4PQlI87i4jZwiYg+r0H6F3XOtBQ7jALFyw="
         },
         "src": {
-          "url": "https://github.com/deepseek-ai/deepseek-harness/archive/a27af8b2726eccfcbdbffc1c79b5100248bb81bc.tar.gz",
-          "hash": "sha256-fO7UZ9zC24xg3L3VU87txVGT3Oc0++QlrSxGziH7uEA="
+          "url": "https://github.com/deepseek-ai/deepseek-harness/archive/c66d0951286d8351e85186dc50d660ae2703ba4c.tar.gz",
+          "hash": "sha256-hQLO+X380F7ysHygtkFx6XGAzvgXtQpyP6Yt4beTX4U="
         }
       },
       "meta": {
         "sourceType": "github-release",
-        "publishedAt": "2026-12-26T16:14:27Z",
+        "publishedAt": "2026-12-29T13:06:03Z",
         "immutable": true,
         "signedCommit": false,
-        "checkedAt": "2026-12-27T11:39:22.99577511Z"
+        "checkedAt": "2026-12-30T11:44:07.167017095Z"
       }
     },
     "cargo-nextest": {
-      "version": "0.9.154",
-      "tag": "cargo-nextest-0.9.154",
-      "rev": "9849ad24192005e6bea8180681ceb80686fcd5ee",
+      "version": "0.9.155",
+      "tag": "cargo-nextest-0.9.155",
+      "rev": "2c82cc5b37b681461af90d3a47d144d8873a3f35",
       "repo": "nextest-rs/nextest",
       "assets": {
         "x86_64-linux": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-musl.tar.gz",
-          "hash": "sha256-IOiBHM615IqtrsY1tfhCmTPTWKtwGJHy7rsxqOHAgKE="
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-x86_64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-H6Wv9Kv4cxGgcAEEha7R1xdYGB5tUguQd1WLCyR06mQ="
         },
         "aarch64-linux": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-aarch64-unknown-linux-musl.tar.gz",
-          "hash": "sha256-F1z6J2waXxPibqRf91/tfpfiKzjQa80d0GRdnEIMY1g="
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-aarch64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-uFz7NKLEzWq//w/cfQ+rfifLrt32iegnHPJXgkPG1Kg="
         },
         "aarch64-darwin": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz",
-          "hash": "sha256-BBhmTmbeKOE9niz4w+DblHsvWcbVEzxZNTiu9OI/TKg="
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-universal-apple-darwin.tar.gz",
+          "hash": "sha256-r2EBkaUs9ak5OFtJ9b2y7qKAAjWhnsceoqDk40/g/sI="
         },
         "x86_64-darwin": {
-          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz",
-          "hash": "sha256-BBhmTmbeKOE9niz4w+DblHsvWcbVEzxZNTiu9OI/TKg="
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-universal-apple-darwin.tar.gz",
+          "hash": "sha256-r2EBkaUs9ak5OFtJ9b2y7qKAAjWhnsceoqDk40/g/sI="
         }
       },
       "meta": {
         "sourceType": "github-release",
-        "publishedAt": "2026-12-14T22:26:55Z",
+        "publishedAt": "2026-12-30T00:53:16Z",
         "immutable": true,
         "signedCommit": false,
-        "checkedAt": "2026-12-27T12:16:51.30432078Z",
+        "checkedAt": "2026-12-30T11:44:07.167017095Z",
         "assetSizes": {
-          "x86_64-linux": 10001206,
-          "aarch64-linux": 9294508,
-          "aarch64-darwin": 17254763,
-          "x86_64-darwin": 17254763
+          "x86_64-linux": 10046701,
+          "aarch64-linux": 9348396,
+          "aarch64-darwin": 17369986,
+          "x86_64-darwin": 17369986
         }
       }
     },
@@ -199,39 +214,39 @@
       }
     },
     "tombi": {
-      "version": "1.12.8",
-      "tag": "v1.12.8",
-      "rev": "22617d51e1c99bfcb5ad6f716d3954f0486d7079",
+      "version": "1.12.11",
+      "tag": "v1.12.11",
+      "rev": "2f53430301c589d64c8e68a2958fdd9ec36c0e8b",
       "repo": "tombi-toml/tombi",
       "assets": {
         "x86_64-linux": {
-          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-unknown-linux-musl.tar.gz",
-          "hash": "sha256-1EVDZEmTVncCNI+wAUM55ME09IsgOr1BmJO7PDStuQI="
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-x86_64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-Umxfl9NWpA0NJCucjJZwZZGPip1ioqiChcpoBSpRoqM="
         },
         "aarch64-linux": {
-          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-unknown-linux-musl.tar.gz",
-          "hash": "sha256-D/GgykDg+Kv87F9UivktVpIQCIM494b5CrGTCUnSiwU="
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-aarch64-unknown-linux-musl.tar.gz",
+          "hash": "sha256-L6aLrr3o9zGofQ6JfLj8MFlFZ0hVrbQSdab0LBkO9jk="
         },
         "aarch64-darwin": {
-          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-aarch64-apple-darwin.tar.gz",
-          "hash": "sha256-dX+VXkJ+CFl7JppnZlS+qDXQnnf2aok36+mLqqLupHQ="
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-aarch64-apple-darwin.tar.gz",
+          "hash": "sha256-wYZ5r6xE43PUm6dbnRz/CHj0thWGaAnKlEGkMU1ZtlQ="
         },
         "x86_64-darwin": {
-          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.8/tombi-cli-1.12.8-x86_64-apple-darwin.tar.gz",
-          "hash": "sha256-0MvPORDpFZbjJVbWD/N0TSB+pVdHnycNvjCSNLAU+lo="
+          "url": "https://github.com/tombi-toml/tombi/releases/download/v1.12.11/tombi-cli-1.12.11-x86_64-apple-darwin.tar.gz",
+          "hash": "sha256-l88JQMgBw5njQZuuVMQFA32sFcPVjzJOEsN5aWX9qYY="
         }
       },
       "meta": {
         "sourceType": "github-release",
-        "publishedAt": "2026-12-26T12:46:43Z",
+        "publishedAt": "2026-12-29T05:45:38Z",
         "immutable": false,
         "signedCommit": true,
-        "checkedAt": "2026-12-27T12:19:39.276008117Z",
+        "checkedAt": "2026-12-30T11:44:07.167017095Z",
         "assetSizes": {
-          "x86_64-linux": 9472823,
-          "aarch64-linux": 8734722,
-          "aarch64-darwin": 8509968,
-          "x86_64-darwin": 9077812
+          "x86_64-linux": 9577547,
+          "aarch64-linux": 8834539,
+          "aarch64-darwin": 8611481,
+          "x86_64-darwin": 9170597
         }
       }
     }
