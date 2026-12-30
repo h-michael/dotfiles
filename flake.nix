@@ -53,6 +53,11 @@
     };
 
     hermes-agent.url = "github:NousResearch/hermes-agent";
+
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -104,6 +109,8 @@
             # services for Hyprland/niri/KDE binaries; configured in the
             # host module via services.xremap)
             inputs.xremap-flake.nixosModules.default
+
+            inputs.nix-index-database.nixosModules.nix-index
 
             { nixpkgs.overlays = sharedOverlays; }
 

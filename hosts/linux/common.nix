@@ -174,7 +174,7 @@
     enable = true;
     flake = "/home/${username}/ghq/github.com/h-michael/dotfiles";
   };
-  programs.nix-index.enable = true;
+  programs.nix-index-database.comma.enable = true;
 
   programs.fish.enable = true;
   documentation.man.cache.enable = false;
@@ -228,7 +228,6 @@
     usbutils
     tpm2-tools
     nixfmt-tree
-    comma
     brightnessctl
     playerctl
     networkmanagerapplet
