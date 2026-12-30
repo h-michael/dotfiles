@@ -11,16 +11,12 @@ menu() {
     fi
 }
 
-# "Device <MAC> <name...>"; names may contain spaces
-devices=$(bluetoothctl devices | cut -d' ' -f3-)
+# "Device <MAC> <name...>"; names may contain spaces, so keep the MAC
+# in the menu entry to tell same-named devices apart.
+devices=$(bluetoothctl devices | awk '/^Device / { mac = $2; name = $0; sub(/^Device [^ ]+ /, "", name); print mac " " name }')
 selection=$(printf '%s\n' "$devices" | menu "Connect to") || exit 0
 
 [[ -z "$selection" ]] && exit
 
-# Get MAC by exact name
-mac=$(bluetoothctl devices | awk -v name="$selection" '{
-    mac = $2
-    sub(/^Device [^ ]+ /, "")
-    if ($0 == name) { print mac; exit }
-}')
+mac=${selection%% *}
 bluetoothctl connect "$mac"
