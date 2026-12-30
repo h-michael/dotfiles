@@ -113,6 +113,9 @@ in
   # `sudo fprintd-enroll $USER` (omitting the user enrolls for root).
   services.fprintd.enable = true;
 
+  # Power profiles daemon backs powerprofilesctl in power-profile-apply.
+  services.power-profiles-daemon.enable = true;
+
   # Switch the power settings when the AC adapter (un)plugs, and once
   # at boot for the source that is already connected.
   systemd.services.power-profile-battery = {
