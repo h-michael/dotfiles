@@ -136,20 +136,13 @@
 
   # Networking
   networking.hostName = "ms-s1-max";
+  networking.nftables.enable = true;
   networking.firewall = {
     enable = true;
-    extraCommands = ''
-      # KDE Connect: Allow only from local and Tailscale networks
-
-      # Local network (home WiFi, etc.)
-      iptables -A nixos-fw -p tcp --dport 1714:1764 -s 192.168.0.0/16 -j nixos-fw-accept
-      iptables -A nixos-fw -p udp --dport 1714:1764 -s 192.168.0.0/16 -j nixos-fw-accept
-      iptables -A nixos-fw -p tcp --dport 1714:1764 -s 10.0.0.0/8 -j nixos-fw-accept
-      iptables -A nixos-fw -p udp --dport 1714:1764 -s 10.0.0.0/8 -j nixos-fw-accept
-
-      # Tailscale network
-      iptables -A nixos-fw -p tcp --dport 1714:1764 -s 100.64.0.0/10 -j nixos-fw-accept
-      iptables -A nixos-fw -p udp --dport 1714:1764 -s 100.64.0.0/10 -j nixos-fw-accept
+    # KDE Connect: allow only from local and Tailscale networks.
+    extraInputRules = ''
+      ip saddr { 192.168.0.0/16, 10.0.0.0/8, 100.64.0.0/10 } tcp dport 1714-1764 accept
+      ip saddr { 192.168.0.0/16, 10.0.0.0/8, 100.64.0.0/10 } udp dport 1714-1764 accept
     '';
   };
   # LAN game transfers are enabled on this desktop only, so the laptop
